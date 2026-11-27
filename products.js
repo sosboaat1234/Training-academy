@@ -125,9 +125,9 @@ const PRODUCTS = [
       "ตั้งค่า SNMP/EPO เชื่อมระบบ Monitoring และตั้ง Alarm Threshold",
       "PM: สามารถถอดเปลี่ยน Power Module หรือแบตเตอรี่ขณะระบบทำงานได้ (Hot-swap)",
     ],
-    videoId:"https://drive.google.com/file/d/1Jgsw-3kRgfueVr5ReO5U6OuZ5o758yhq/view?usp=sharing",
+    videoId:"https://drive.google.com/file/d/1eKTk_ALeJONhDS-gd4tmvvv7bKKmqGSk/view?usp=sharing",
     docs:[
-      {title:"Manual MP2 (1)", url:"https://drive.google.com/file/d/1L63wWjzEtIDPDzZOF2pVQNmMgXBKmtnL/view?usp=sharing"},
+      {title:"Manual MP2 (1)", url:"https://drive.google.com/file/d/1L63wWjzEtIDPDzZOF2pVQNmMgXBKmtnL/view?usp=drive_link"},
       {title:"Manual MP2 (2)", url:"https://drive.google.com/file/d/1L1v3KIA4vvmddj5NnCXWMoH-_eyGdy80/view?usp=sharing"},
     ],
     openQ:[
