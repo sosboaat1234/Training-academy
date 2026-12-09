@@ -187,6 +187,96 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .soon-box{background:var(--slate-50);border:1px dashed var(--border-default);border-radius:var(--radius-md);padding:42px 20px;text-align:center;color:var(--text-muted);font-size:14px;}
 .demo-frame{width:100%;height:72vh;border:1px solid var(--border-subtle);border-radius:var(--radius-md);display:block;background:#10151c;}
 .lib-frame{width:100%;height:76vh;border:0;display:block;}
+/* อัปโหลดคลิป & เอกสาร */
+.dropzone{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:2px dashed var(--border-default);border-radius:var(--radius-lg);padding:30px 18px;cursor:pointer;background:var(--slate-25);transition:all var(--dur-fast);}
+.dropzone:hover,.dropzone.over{border-color:var(--color-primary);background:var(--color-primary-soft);}
+.dropzone b{color:var(--text-strong);font-size:15px;}
+.dropzone span{color:var(--text-muted);font-size:13px;}
+.dz-ic{width:46px;height:46px;border-radius:50%;background:var(--color-primary);color:#fff;display:flex;align-items:center;justify-content:center;}
+.dz-ic svg{width:22px;height:22px;}
+.up-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px;}
+.up-form label{display:block;font-size:12.5px;color:var(--text-muted);margin-bottom:5px;}
+.up-form input,.up-form select,.up-search{width:100%;font-family:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--border-default);border-radius:var(--radius-md);background:#fff;color:var(--text-strong);}
+.up-queue{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.uq{border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:9px 12px;background:#fff;}
+.uq-top{display:flex;align-items:center;gap:10px;font-size:13px;}
+.uq-top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-strong);font-weight:600;}
+.uq-top span{color:var(--text-muted);white-space:nowrap;}
+.uq.ok .uq-top span{color:var(--green-600);} .uq.err .uq-top span{color:var(--red-600);white-space:normal;}
+.uq-x{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:var(--text-muted);}
+.uq-bar{height:5px;border-radius:99px;background:var(--slate-100);margin-top:7px;overflow:hidden;}
+.uq-bar i{display:block;height:100%;background:var(--color-primary);transition:width var(--dur-base);}
+.uq.ok .uq-bar i{background:var(--green-500);} .uq.err .uq-bar i{background:var(--red-500);}
+.up-head{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;}
+.up-head .up-search{flex:1;min-width:180px;max-width:280px;margin-left:auto;}
+.up-tabs{display:flex;gap:4px;background:var(--slate-100);padding:3px;border-radius:var(--radius-pill);}
+.up-tabs button{border:0;background:none;font-family:inherit;font-size:13px;padding:6px 14px;border-radius:var(--radius-pill);cursor:pointer;color:var(--text-body);}
+.up-tabs button.on{background:#fff;color:var(--color-primary);font-weight:600;box-shadow:var(--shadow-sm);}
+.up-list{display:flex;flex-direction:column;gap:8px;}
+.up-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:#fff;}
+.up-item:hover{border-color:var(--blue-200);}
+.up-thumb{width:44px;height:44px;flex-shrink:0;border:0;border-radius:var(--radius-md);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:var(--font-mono);font-size:11px;font-weight:700;}
+.up-thumb svg{width:18px;height:18px;}
+.up-info{flex:1;min-width:0;}
+.up-title{display:block;max-width:100%;border:0;background:none;padding:0;font-family:inherit;font-size:14.5px;font-weight:600;color:var(--text-strong);cursor:pointer;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.up-title:hover{color:var(--color-primary);}
+.up-meta{font-size:12.5px;color:var(--text-muted);margin-top:2px;}
+.up-meta a{color:var(--color-primary);}
+.up-act{display:flex;gap:6px;}
+.up-btn{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:#fff;color:var(--text-body);cursor:pointer;}
+.up-btn svg{width:16px;height:16px;}
+.up-btn:hover{border-color:var(--color-primary);color:var(--color-primary);}
+.up-btn.del:hover{border-color:var(--red-500);color:var(--red-500);}
+.media-modal{position:fixed;inset:0;background:rgba(10,15,25,.72);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px;}
+.media-modal.show{display:flex;}
+.mm-box{background:#fff;border-radius:var(--radius-lg);width:min(1000px,100%);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-lg);}
+.mm-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border-subtle);}
+.mm-head b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-strong);}
+.mm-x{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--text-muted);padding:0 4px;}
+.mm-box iframe{width:100%;height:min(72vh,620px);border:0;display:block;background:#111;}
+.mm-note{font-size:12px;color:var(--text-muted);padding:8px 14px;}
+@media(max-width:600px){.up-head .up-search{max-width:none;margin-left:0;}.up-meta{white-space:normal;}}
+/* จัดการหมวด & อุปกรณ์ + เพิ่มล่าสุด */
+.ni-new,.mg-new,.mg-tag{font-size:9.5px;font-weight:700;background:var(--amber-500);color:#fff;padding:2px 7px;border-radius:99px;flex-shrink:0;white-space:nowrap;}
+.mg-tag{background:var(--blue-50);color:var(--blue-600);}
+.mg-off{font-size:10px;background:var(--slate-200);color:var(--slate-600);padding:2px 7px;border-radius:99px;}
+.mg-hint{font-size:13px;color:var(--text-muted);margin:-6px 0 12px;}
+.mg-add{display:flex;gap:10px;flex-wrap:wrap;}
+.mg-add input{flex:1;min-width:200px;}
+.mg-add input,.mg-form input,.mg-form select,.mg-form textarea,.mg-item select{font-family:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--border-default);border-radius:var(--radius-md);background:#fff;color:var(--text-strong);width:100%;}
+.mg-cat{padding:14px 16px;}
+.mg-cat.off{opacity:.6;}
+.mg-cat-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.mg-cat-head b{font-size:15.5px;color:var(--text-strong);}
+.mg-count{font-size:12.5px;color:var(--text-muted);}
+.mg-tools{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;}
+.mg-tools button,.mg-item button{font-family:inherit;font-size:12.5px;padding:5px 11px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:#fff;color:var(--text-body);cursor:pointer;}
+.mg-tools button:hover,.mg-item button:hover{border-color:var(--color-primary);color:var(--color-primary);}
+.mg-tools button.del:hover,.mg-item button.del:hover{border-color:var(--red-500);color:var(--red-500);}
+.mg-tools button:disabled{opacity:.35;cursor:default;}
+.mg-items{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+.mg-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--radius-md);background:var(--slate-50);}
+.mg-item.off{opacity:.55;}
+.mg-ic{width:26px;height:26px;border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--text-muted);flex-shrink:0;}
+.mg-ic svg{width:15px;height:15px;}
+.mg-name{flex:1;min-width:0;font-size:14px;color:var(--text-strong);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mg-item select{width:auto;max-width:180px;padding:5px 8px;font-size:12.5px;}
+.mg-empty{font-size:13px;color:var(--text-faint);padding:6px 2px;}
+.mg-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:12px;}
+.mg-form .full{grid-column:1/-1;}
+.mg-form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.mg-form label{display:block;font-size:12.5px;color:var(--text-muted);margin-bottom:5px;}
+.mg-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--slate-900);color:#fff;padding:10px 18px;border-radius:var(--radius-pill);font-size:14px;opacity:0;pointer-events:none;transition:all var(--dur-base);z-index:1100;}
+.mg-toast.show{opacity:1;transform:translate(-50%,0);}
+.ra-list{display:flex;flex-direction:column;gap:6px;}
+.ra-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;border:1px solid var(--border-subtle);background:#fff;border-radius:var(--radius-md);padding:9px 12px;cursor:pointer;font-size:14px;color:var(--text-strong);}
+.ra-item:hover{border-color:var(--blue-200);}
+.ra-item:disabled{cursor:default;}
+.ra-item b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ra-k{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--amber-50);color:var(--amber-600);flex-shrink:0;}
+.ra-k.v{background:var(--red-50);color:var(--red-600);} .ra-k.d{background:var(--blue-50);color:var(--blue-600);}
+.ra-sub{font-size:12.5px;color:var(--text-muted);white-space:nowrap;}
+.ra-t{margin-left:auto;font-size:12px;color:var(--text-faint);white-space:nowrap;}
 /* คำถามปลายเปิด */
 .open-q-list{display:flex;flex-direction:column;gap:12px;}
 .open-q-item{background:var(--amber-50);border:1px solid #f0d8a0;border-left:4px solid var(--amber-500);border-radius:var(--radius-md);padding:16px 18px;}
@@ -302,6 +392,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
         <span class="ni-text">คลังเอกสาร</span>
       </button>
+      <button class="nav-item" id="upBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
+        <span class="ni-text">คลิป &amp; ไฟล์อัปโหลด</span>
+      </button>
+      <button class="nav-item" id="mgBtn" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7M18 15v6M15 18h6"/></svg>
+        <span class="ni-text">จัดการหมวด &amp; อุปกรณ์</span>
+      </button>
     </nav>
     <div class="nav-label">ผลิตภัณฑ์ &amp; หลักสูตร</div>
     <nav class="nav scroll" id="productNav"></nav>
@@ -380,16 +478,20 @@ const ICONS = {
   check:'<path d="M20 6L9 17l-5-5"/>',
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   home:'<path d="M3 11l9-8 9 8M5 10v10a1 1 0 001 1h3v-6h6v6h3a1 1 0 001-1V10"/>',
+  upload:'<path d="M12 16V4M6 10l6-6 6 6M4 20h16"/>',
+  download:'<path d="M12 4v12M6 10l6 6 6-6M4 20h16"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/>',
   arrowleft:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
 };
 const svg = (name,fill="none")=>`<svg viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||''}</svg>`;
 
 /* ============================================================ 3) STATE + HELPERS ============================================================ */
-const APP_VERSION = "1.1";  // เวอร์ชันเว็บ — เพิ่มเลขนี้ทุกครั้งที่อัปไฟล์ขึ้นจริง (เช่น 1.1 -> 1.2) เพื่อเช็กว่าเว็บที่เห็นเป็นเวอร์ชันล่าสุดหรือยัง
+const APP_VERSION = "1.2";  // เวอร์ชันเว็บ — เพิ่มเลขนี้ทุกครั้งที่อัปไฟล์ขึ้นจริง (เช่น 1.1 -> 1.2) เพื่อเช็กว่าเว็บที่เห็นเป็นเวอร์ชันล่าสุดหรือยัง
 const LIBRARY_URL = "https://forworkbyarm.github.io/LibraryByArm/";  // ลิงก์คลังเอกสาร
 let currentId = PRODUCTS[0].id;
 let inLibrary = false;
 let inHome = true;
+let inUploads = false;
 const CAT_ORDER = [["ONBOARDING","เริ่มต้น"],["POWER","ระบบไฟฟ้า (Power)"],["UPS","ระบบ UPS"],["COOLING","ระบบทำความเย็น (Cooling)"],["MONITORING","มอนิเตอร์ & บริหารจัดการ"],["FIRE & DETECTION","ดับเพลิง & ตรวจจับ"],["BOON EDAM","Boon Edam"],["SECURITY","Physical Security (ความปลอดภัย)"]];
 const passed = {};                 // สถานะ "เรียนจบ" รายบท (โหลดจาก localStorage รายคน)
 const getProduct = id => PRODUCTS.find(p=>p.id===id);
@@ -435,7 +537,7 @@ function addRecent(id){
 /* ============================================================ 4) progress ring รวม ============================================================ */
 function renderOverall(){
   const total = PRODUCTS.length;
-  const done = Object.values(passed).filter(Boolean).length;
+  const done = PRODUCTS.filter(p=>passed[p.id]).length;
   const pct = total ? Math.round(done/total*100) : 0;
   document.getElementById("overallText").textContent = `${done} / ${total} หลักสูตร`;
   document.getElementById("overallRing").innerHTML = `
@@ -454,6 +556,8 @@ function renderNav(keyword=""){
   document.getElementById("noResult").style.display = list.length ? "none" : "block";
   document.getElementById("homeBtn").classList.toggle("active", inHome);
   document.getElementById("libBtn").classList.toggle("active", inLibrary);
+  document.getElementById("upBtn").classList.toggle("active", inUploads);
+  document.getElementById("mgBtn").classList.toggle("active", inManage);
   nav.innerHTML = "";
 
   /* ----- Recently Viewed (แสดงเฉพาะตอนไม่ได้ค้นหา) ----- */
@@ -466,9 +570,9 @@ function renderNav(keyword=""){
       nav.appendChild(div);
       recent.forEach(p=>{
         const btn=document.createElement("button");
-        btn.className="nav-item"+((!inHome && !inLibrary && p.id===currentId)?" active":"");
+        btn.className="nav-item"+((!inHome && !inLibrary && !inUploads && !inManage && p.id===currentId)?" active":"");
         const tag = passed[p.id] ? '<span class="ni-dot done"></span>' : '<span class="ni-dot"></span>';
-        btn.innerHTML=`${svg(p.icon)}<span class="ni-text">${p.name}</span>${tag}`;
+        btn.innerHTML=`${svg(p.icon)}<span class="ni-text">${p.name}</span>${isNewTime(p.addedAt)?'<span class="ni-new">ใหม่</span>':""}${tag}`;
         btn.onclick=()=>selectProduct(p.id);
         nav.appendChild(btn);
       });
@@ -499,10 +603,10 @@ function renderNav(keyword=""){
     if(collapsed) return;
     items.forEach(p=>{
       const btn=document.createElement("button");
-      btn.className="nav-item"+((!inHome && !inLibrary && p.id===currentId)?" active":"");
+      btn.className="nav-item"+((!inHome && !inLibrary && !inUploads && !inManage && p.id===currentId)?" active":"");
       const tag = passed[p.id] ? '<span class="ni-dot done" title="เรียนจบแล้ว"></span>'
         : (!isReady(p) ? '<span class="ni-soon">เร็วๆนี้</span>' : '<span class="ni-dot"></span>');
-      btn.innerHTML=`${svg(p.icon)}<span class="ni-text">${p.name}</span>${tag}`;
+      btn.innerHTML=`${svg(p.icon)}<span class="ni-text">${p.name}</span>${isNewTime(p.addedAt)?'<span class="ni-new">ใหม่</span>':""}${tag}`;
       btn.onclick=()=>selectProduct(p.id);
       nav.appendChild(btn);
     });
@@ -511,7 +615,7 @@ function renderNav(keyword=""){
 
 /* ============================================================ 6) เลือกผลิตภัณฑ์ / เปิดคลังเอกสาร ============================================================ */
 function selectProduct(id){
-  inLibrary = false; inHome = false; closeMenu();
+  inLibrary = false; inHome = false; inUploads = false; inManage = false; closeMenu();
   currentId = id;
   addRecent(id);
   renderNav(document.getElementById("searchInput").value);
@@ -519,7 +623,7 @@ function selectProduct(id){
   document.querySelector(".content").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function showLibrary(){
-  inLibrary = true; inHome = false; closeMenu();
+  inLibrary = true; inHome = false; inUploads = false; inManage = false; closeMenu();
   renderNav(document.getElementById("searchInput").value);
   document.getElementById("contentArea").innerHTML = `
     <div class="card fade-in" style="padding:0;overflow:hidden">
@@ -535,9 +639,9 @@ document.getElementById("libBtn").onclick = showLibrary;
 document.getElementById("homeBtn").onclick = showHome;
 function closeMenu(){ const sb=document.querySelector(".sidebar"); if(sb) sb.classList.remove("open"); const sc=document.getElementById("scrim"); if(sc) sc.classList.remove("show"); }
 function showHome(){
-  inHome=true; inLibrary=false; closeMenu();
+  inHome=true; inLibrary=false; inUploads=false; inManage=false; closeMenu();
   renderNav(document.getElementById("searchInput").value);
-  const total=PRODUCTS.length, done=Object.values(passed).filter(Boolean).length;
+  const total=PRODUCTS.length, done=PRODUCTS.filter(p=>passed[p.id]).length;
   const pct=total?Math.round(done/total*100):0;
   const firstTodo=PRODUCTS.find(p=>!passed[p.id])||PRODUCTS[0];
   const name=currentUser?((currentUser.name||"").split(" ")[0]||currentUser.name):"";
@@ -576,10 +680,11 @@ function showHome(){
           <div class="lstep"><b>4</b><span>กด “ทำเครื่องหมายว่าเรียนจบ”</span></div>
         </div>
       </div>
+      ${recentAddsHtml()}
       <div>
         <h3 class="section-title" style="margin-bottom:14px">หมวดผลิตภัณฑ์</h3>
         <div class="cat-grid">
-          ${cats.map(c=>`<button class="cat-card" onclick="selectProduct('${c.first}')">
+          ${cats.map(c=>`<button class="cat-card" ${c.first?`onclick="selectProduct('${c.first}')"`:"disabled"}>
             <div class="ch"><div class="ci" style="background:${c.color}">${svg(c.icon)}</div><div><b>${c.label}</b><div class="cmeta">เรียนจบ ${c.done}/${c.total} บท</div></div></div>
             <div class="cat-bar"><i style="width:${c.cp}%"></i></div>
           </button>`).join("")}
@@ -683,6 +788,7 @@ function renderContent(){
       </div>
       ${videoCard}
       ${docsCard}
+      <div id="prodUploads"></div>
       ${openQCard}
       ${toolsCard}
       ${demoCard}
@@ -692,6 +798,7 @@ function renderContent(){
         ${next?`<button class="btn btn-primary" onclick="selectProduct('${next.id}')"><span>ถัดไป: ${next.name}</span>${svg("arrow")}</button>`:`<span></span>`}
       </div>
     </div>`;
+  fillProductUploads(p.id);
 }
 
 /* ============================================================ 8) แบบทดสอบ + ทำเครื่องหมายเรียนจบ ============================================================ */
@@ -726,6 +833,447 @@ function toggleDone(id){
   renderContent();
 }
 
+/* ============================================================ 8.5) อัปโหลดคลิป / ไฟล์เอกสาร ============================================================
+   ไฟล์ไปเก็บใน Google Drive ผ่าน Apps Script (APPS_SCRIPT_URL) — ต้องอัปเดตโค้ด AppsScript-Code.gs + Deploy เวอร์ชันใหม่ก่อน
+   UPLOAD_ADMIN_ONLY = true  -> เฉพาะแอดมินเห็นช่องอัปโหลด (ทุกคนยังดู/ดาวน์โหลดได้) */
+const UPLOAD_ADMIN_ONLY = false;
+const UPLOAD_MAX_MB = 500;                       // ให้ตรงกับ MAX_UPLOAD_MB ใน Apps Script
+const UPLOAD_CHUNK = 8 * 1024 * 1024;            // 8 MB ต่อท่อน (ต้องเป็นทวีคูณของ 256 KB)
+const UPLOAD_ACCEPT = "video/*,image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip";
+let UPLOADS = [];                                // แคชรายการไฟล์
+let uploadsLoaded = false, uploadsError = "";
+let upFilter = "all", upSearch = "";
+let upQueue = [];                                // คิวอัปโหลด [{file,title,status,pct,err}]
+
+const canUpload = () => !!currentUser && (!UPLOAD_ADMIN_ONLY || isAdmin(currentUser.email));
+const fmtSize = b => b>=1073741824 ? (b/1073741824).toFixed(2)+" GB" : b>=1048576 ? (b/1048576).toFixed(1)+" MB" : Math.max(1,Math.round(b/1024))+" KB";
+const fmtDate = t => { const d=new Date(t); return isNaN(d) ? "" : d.toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"2-digit"}); };
+const safeId = id => /^[A-Za-z0-9_-]+$/.test(id||"") ? id : "";
+const driveView = id => "https://drive.google.com/file/d/"+safeId(id)+"/view";
+const drivePreview = id => "https://drive.google.com/file/d/"+safeId(id)+"/preview";
+const driveDownload = id => "https://drive.google.com/uc?export=download&id="+safeId(id);
+const EXT_MIME = {pdf:"application/pdf",doc:"application/msword",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  xls:"application/vnd.ms-excel",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  ppt:"application/vnd.ms-powerpoint",pptx:"application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  mp4:"video/mp4",mov:"video/quicktime",avi:"video/x-msvideo",mkv:"video/x-matroska",webm:"video/webm",
+  txt:"text/plain",csv:"text/csv",zip:"application/zip",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png"};
+const mimeOf = f => f.type || EXT_MIME[(f.name.split(".").pop()||"").toLowerCase()] || "application/octet-stream";
+const kindOf = m => /^video\//.test(m) ? "video" : "doc";
+function fileBadge(it){
+  if(it.kind==="video") return {t:"คลิป",c:"var(--red-500)"};
+  const e=(it.fileName.split(".").pop()||"").toUpperCase();
+  const c={PDF:"#d83a3a",DOC:"#2b5cb8",DOCX:"#2b5cb8",XLS:"#16a35a",XLSX:"#16a35a",PPT:"#e08a16",PPTX:"#e08a16"}[e]||"var(--slate-500)";
+  return {t:e.slice(0,4)||"FILE",c};
+}
+
+async function upApi(body){
+  const r = await fetch(APPS_SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+  let j; try{ j = await r.json(); }catch(e){ throw new Error("เซิร์ฟเวอร์ตอบกลับไม่ถูกต้อง — อัปเดต Apps Script เป็นเวอร์ชันใหม่แล้วหรือยัง?"); }
+  if(!j.ok) throw new Error(j.error || "เกิดข้อผิดพลาด");
+  return j;
+}
+async function loadUploads(){
+  if(!APPS_SCRIPT_URL || !currentUser) return;
+  try{
+    const r = await fetch(APPS_SCRIPT_URL+"?action=uploads&email="+encodeURIComponent(currentUser.email));
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.error||"โหลดไม่สำเร็จ");
+    UPLOADS = j.items || []; uploadsError = "";
+  }catch(e){ uploadsError = "โหลดรายการไฟล์ไม่สำเร็จ (ตรวจว่าอัปเดต Apps Script แล้ว)"; }
+  uploadsLoaded = true;
+  if(inUploads) renderUploadList();
+  else if(inHome) showHome();
+  else if(!inLibrary && !inManage) fillProductUploads(currentId);
+}
+function readChunkB64(blob){
+  return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(String(fr.result).split(",")[1]||""); fr.onerror=()=>rej(fr.error); fr.readAsDataURL(blob); });
+}
+async function uploadOne(q, productId){
+  const f = q.file, mime = mimeOf(f);
+  const meta = {email:currentUser.email, name:currentUser.name, fileName:f.name, title:q.title||f.name.replace(/\.[^.]+$/,""), mimeType:mime, productId};
+  const s = await upApi(Object.assign({action:"uploadStart", size:f.size}, meta));
+  let start = 0, last;
+  while(start < f.size){
+    const end = Math.min(start+UPLOAD_CHUNK, f.size);
+    const data = await readChunkB64(f.slice(start,end));
+    let tries = 0;
+    for(;;){
+      try{ last = await upApi(Object.assign({action:"uploadChunk", uploadUrl:s.uploadUrl, start, total:f.size, data}, meta)); break; }
+      catch(e){ if(++tries>=3) throw e; await new Promise(r=>setTimeout(r,1500*tries)); }
+    }
+    start = end;
+    q.pct = Math.round(start/f.size*100); drawQueue();
+  }
+  if(!last || !last.item) throw new Error("อัปโหลดไม่ครบ");
+  return last.item;
+}
+async function startUploads(){
+  const pending = upQueue.filter(q=>q.status==="wait");
+  if(!pending.length) return;
+  if(!APPS_SCRIPT_URL){ alert("ยังไม่ได้ตั้งค่า APPS_SCRIPT_URL"); return; }
+  const productId = (document.getElementById("upProduct")||{}).value || "";
+  const singleTitle = ((document.getElementById("upTitle")||{}).value || "").trim();
+  if(pending.length===1 && singleTitle) pending[0].title = singleTitle;
+  const btn = document.getElementById("upGo"); if(btn) btn.disabled = true;
+  for(const q of pending){
+    q.status="run"; q.pct=0; drawQueue();
+    try{ const item = await uploadOne(q, productId); UPLOADS.unshift(item); q.status="ok"; }
+    catch(e){ q.status="err"; q.err=e.message; }
+    drawQueue(); renderUploadList();
+  }
+  if(btn) btn.disabled = false;
+  const t=document.getElementById("upTitle"); if(t) t.value="";
+}
+function addFiles(list){
+  for(const f of list){
+    if(f.size > UPLOAD_MAX_MB*1048576){ upQueue.push({file:f,status:"err",pct:0,err:"ใหญ่เกิน "+UPLOAD_MAX_MB+" MB"}); continue; }
+    upQueue.push({file:f,status:"wait",pct:0});
+  }
+  drawQueue();
+}
+function drawQueue(){
+  const el = document.getElementById("upQueue"); if(!el) return;
+  const st = {wait:"รออัปโหลด",run:"กำลังอัปโหลด…",ok:"สำเร็จ ✓",err:"ไม่สำเร็จ"};
+  el.innerHTML = upQueue.map((q,i)=>`
+    <div class="uq ${q.status}">
+      <div class="uq-top"><b>${esc(q.file.name)}</b><span>${fmtSize(q.file.size)} · ${st[q.status]}${q.err?": "+esc(q.err):""}</span>
+        ${q.status==="wait"||q.status==="err"?`<button class="uq-x" onclick="upQueue.splice(${i},1);drawQueue()" title="เอาออก">×</button>`:""}</div>
+      <div class="uq-bar"><i style="width:${q.status==="ok"?100:q.pct}%"></i></div>
+    </div>`).join("");
+  const go = document.getElementById("upGo");
+  if(go){ const n=upQueue.filter(q=>q.status==="wait").length; go.style.display=n?"":"none"; go.textContent="อัปโหลด "+n+" ไฟล์"; }
+  const tw = document.getElementById("upTitleWrap");
+  if(tw) tw.style.display = upQueue.filter(q=>q.status==="wait").length===1 ? "" : "none";
+}
+function itemCard(it, compact){
+  const b = fileBadge(it), p = it.productId ? getProduct(it.productId) : null, id = safeId(it.id);
+  const canDel = currentUser && (it.mine || isAdmin(currentUser.email));
+  return `<div class="up-item">
+    <button class="up-thumb" style="background:${b.c}" onclick="openMedia('${id}')" title="เปิดดู">${it.kind==="video"?svg("play"):`<span>${esc(b.t)}</span>`}</button>
+    <div class="up-info">
+      <button class="up-title" onclick="openMedia('${id}')">${esc(it.title||it.fileName)}</button>
+      <div class="up-meta">${esc(b.t)} · ${fmtSize(it.size)} · ${esc(it.by)} · ${fmtDate(it.time)}${!compact&&p?` · <a href="#" onclick="selectProduct('${p.id}');return false">${esc(p.name)}</a>`:""}</div>
+    </div>
+    <div class="up-act">
+      <a class="up-btn" href="${driveDownload(id)}" target="_blank" rel="noopener" title="ดาวน์โหลด">${svg("download")}</a>
+      ${canDel?`<button class="up-btn del" onclick="deleteUpload('${id}')" title="ลบ">${svg("trash")}</button>`:""}
+    </div>
+  </div>`;
+}
+function showUploads(){
+  inUploads = true; inHome = false; inLibrary = false; inManage = false; closeMenu();
+  renderNav(document.getElementById("searchInput").value);
+  const opts = PRODUCTS.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
+  document.getElementById("contentArea").innerHTML = `
+    <div class="stack fade-in">
+      ${canUpload() ? `<div class="card">
+        <h3 class="section-title">${svg("upload")} อัปโหลดคลิป &amp; ไฟล์เอกสาร</h3>
+        <label class="dropzone" id="dropZone">
+          <input type="file" id="upInput" multiple accept="${UPLOAD_ACCEPT}" hidden>
+          <div class="dz-ic">${svg("upload")}</div>
+          <b>ลากไฟล์มาวาง หรือคลิกเพื่อเลือกไฟล์</b>
+          <span>คลิปวิดีโอ, PDF, Word, Excel, PowerPoint, รูปภาพ · ไม่เกิน ${UPLOAD_MAX_MB} MB ต่อไฟล์</span>
+        </label>
+        <div class="up-form">
+          <div id="upTitleWrap" style="display:none"><label>ชื่อเรื่อง (ไม่บังคับ)</label><input id="upTitle" type="text" placeholder="เช่น วิธีเปลี่ยนแบตเตอรี่ UPS"></div>
+          <div><label>ผูกกับบทเรียน (ไม่บังคับ)</label><select id="upProduct"><option value="">— ไม่ผูกกับบท (ไฟล์ทั่วไป) —</option>${opts}</select></div>
+        </div>
+        <div id="upQueue" class="up-queue"></div>
+        <button class="btn btn-primary" id="upGo" style="display:none;margin-top:12px" onclick="startUploads()">อัปโหลด</button>
+      </div>` : ""}
+      <div class="card">
+        <div class="up-head">
+          <h3 class="section-title" style="margin:0">${svg("doc")} ไฟล์ที่อัปโหลดไว้</h3>
+          <div class="up-tabs">
+            ${[["all","ทั้งหมด"],["video","คลิป"],["doc","เอกสาร"]].map(([k,l])=>`<button class="${upFilter===k?"on":""}" onclick="upFilter='${k}';showUploadsTabs();renderUploadList()">${l}</button>`).join("")}
+          </div>
+          <input class="up-search" id="upSearch" type="text" placeholder="ค้นหาไฟล์..." value="${esc(upSearch)}">
+        </div>
+        <div id="upList" class="up-list"></div>
+      </div>
+    </div>`;
+  const inp = document.getElementById("upInput"), dz = document.getElementById("dropZone");
+  if(inp){
+    inp.onchange = e => { addFiles(e.target.files); inp.value=""; };
+    ["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("over");}));
+    ["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("over");}));
+    dz.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
+  }
+  document.getElementById("upSearch").oninput = e => { upSearch = e.target.value; renderUploadList(); };
+  drawQueue(); renderUploadList();
+  if(!uploadsLoaded) loadUploads();
+  document.querySelector(".content").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showUploadsTabs(){ document.querySelectorAll(".up-tabs button").forEach((b,i)=>b.classList.toggle("on",["all","video","doc"][i]===upFilter)); }
+function renderUploadList(){
+  const el = document.getElementById("upList"); if(!el) return;
+  if(!uploadsLoaded){ el.innerHTML = `<div class="soon-box">กำลังโหลดรายการไฟล์…</div>`; return; }
+  if(uploadsError && !UPLOADS.length){ el.innerHTML = `<div class="soon-box">${esc(uploadsError)}</div>`; return; }
+  const k = upSearch.trim().toLowerCase();
+  const list = UPLOADS.filter(it=>(upFilter==="all"||it.kind===upFilter) && (!k || (it.title+" "+it.fileName+" "+it.by).toLowerCase().includes(k)));
+  el.innerHTML = list.length ? list.map(it=>itemCard(it,false)).join("") : `<div class="soon-box">ยังไม่มีไฟล์${upFilter==="video"?"คลิป":upFilter==="doc"?"เอกสาร":""}</div>`;
+}
+function fillProductUploads(pid){
+  const el = document.getElementById("prodUploads"); if(!el) return;
+  const list = UPLOADS.filter(it=>it.productId===pid);
+  el.innerHTML = list.length ? `<div class="card">
+      <h3 class="section-title">${svg("upload")} คลิป &amp; เอกสารเพิ่มเติม</h3>
+      <div class="up-list">${list.map(it=>itemCard(it,true)).join("")}</div>
+    </div>` : "";
+}
+async function deleteUpload(id){
+  const it = UPLOADS.find(x=>x.id===id); if(!it) return;
+  if(!confirm("ลบไฟล์ \""+(it.title||it.fileName)+"\" ?\n(ไฟล์จะย้ายไปถังขยะของ Google Drive กู้คืนได้ภายใน 30 วัน)")) return;
+  try{
+    await upApi({action:"deleteUpload", fileId:id, email:currentUser.email});
+    UPLOADS = UPLOADS.filter(x=>x.id!==id);
+    renderUploadList(); if(!inUploads) fillProductUploads(currentId);
+  }catch(e){ alert("ลบไม่สำเร็จ: "+e.message); }
+}
+function openMedia(id){
+  const it = UPLOADS.find(x=>x.id===id); if(!it) return;
+  let m = document.getElementById("mediaModal");
+  if(!m){ m = document.createElement("div"); m.id="mediaModal"; m.className="media-modal"; document.body.appendChild(m);
+    m.addEventListener("click",e=>{ if(e.target===m) closeMedia(); }); }
+  m.innerHTML = `<div class="mm-box">
+      <div class="mm-head"><b>${esc(it.title||it.fileName)}</b>
+        <a class="btn btn-ghost" href="${driveView(id)}" target="_blank" rel="noopener" style="padding:6px 12px;font-size:13px">${svg("arrow")} เปิดใน Drive</a>
+        <button class="mm-x" onclick="closeMedia()" title="ปิด">×</button></div>
+      <iframe src="${drivePreview(id)}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      ${it.kind==="video"?`<div class="mm-note">คลิปที่เพิ่งอัป Google Drive อาจใช้เวลาประมวลผลสักครู่ก่อนเล่นได้</div>`:""}
+    </div>`;
+  m.classList.add("show");
+}
+function closeMedia(){ const m=document.getElementById("mediaModal"); if(m){ m.classList.remove("show"); m.innerHTML=""; } }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeMedia(); });
+document.getElementById("upBtn").onclick = showUploads;
+
+/* ============================================================ 8.6) จัดการหมวด & อุปกรณ์ (แอดมิน) ============================================================
+   ข้อมูลที่แอดมินเพิ่ม/ลบ/ย้าย เก็บในแท็บ "Catalog" ของชีต SITEM Academy (ผ่าน Apps Script)
+   หน้าเว็บโหลดมารวมกับ products.js ตอนเปิด -> ไม่ต้องอัปไฟล์ขึ้น GitHub เมื่อเพิ่มหมวด/อุปกรณ์ */
+const NEW_DAYS = 14;                                  // ป้าย "ใหม่" แสดงกี่วัน
+const BASE_PRODUCTS = PRODUCTS.map(p=>Object.assign({}, p, {_origEyebrow:p.eyebrow}));
+const BASE_CATS = CAT_ORDER.map(([key,label])=>({key,label}));
+const COLOR_CHOICES = ["var(--blue-500)","var(--cyan-500)","var(--green-500)","var(--amber-500)","var(--red-500)","var(--slate-600)","#7c3aed","#db2777"];
+let CATALOG = {v:1, cats:[], items:[], moved:{}, hiddenItems:[]};
+let catalogLoaded = false;
+let inManage = false;
+
+const cleanTxt = s => String(s ?? "").replace(/[<>]/g,"").replace(/"/g,"”").replace(/'/g,"’").replace(/`/g,"").trim();
+const cleanUrl = u => { u = String(u||"").trim(); return /^https:\/\/[^\s"'<>`]+$/.test(u) ? u : ""; };
+const cleanKey = s => String(s||"").toUpperCase().replace(/[^A-Z0-9ก-๙ &\-\/]/g,"").replace(/\s+/g," ").trim().slice(0,40);
+const isNewTime = t => t && (Date.now() - new Date(t).getTime()) < NEW_DAYS*86400000;
+function catList(){                                   // หมวดทั้งหมด (รวมที่ซ่อน) ตามลำดับ
+  const cats = (CATALOG.cats && CATALOG.cats.length) ? CATALOG.cats.map(c=>Object.assign({},c)) : BASE_CATS.map(c=>Object.assign({},c));
+  BASE_CATS.forEach(b=>{ if(!cats.some(c=>c.key===b.key)) cats.push(Object.assign({},b)); });
+  return cats;
+}
+function sanitizeItem(it){
+  return { id: /^[A-Za-z0-9_-]{1,40}$/.test(it.id||"") ? it.id : "", custom:true, addedAt: it.addedAt||"",
+    eyebrow: cleanKey(it.eyebrow), name: cleanTxt(it.name).slice(0,120) || "อุปกรณ์ใหม่", tagline: cleanTxt(it.tagline).slice(0,200),
+    description: cleanTxt(it.description).slice(0,3000), icon: ICONS[it.icon] ? it.icon : "box",
+    color: COLOR_CHOICES.includes(it.color) ? it.color : "var(--blue-500)",
+    howto: (Array.isArray(it.howto)?it.howto:[]).map(cleanTxt).filter(Boolean).slice(0,30),
+    videoId: cleanUrl(it.videoId),
+    docs: (Array.isArray(it.docs)?it.docs:[]).map(d=>({title:cleanTxt(d.title).slice(0,150)||"เอกสาร", url:cleanUrl(d.url)})).filter(d=>d.url).slice(0,30),
+    quizLink: cleanUrl(it.quizLink) || null };
+}
+function applyCatalog(){
+  const cats = catList();
+  const visible = cats.filter(c=>!c.hidden);
+  CAT_ORDER.splice(0, CAT_ORDER.length, ...visible.map(c=>[cleanKey(c.key), cleanTxt(c.label)]));
+  const order = CAT_ORDER.map(c=>c[0]);
+  const moved = CATALOG.moved||{}, hiddenItems = CATALOG.hiddenItems||[];
+  const base = BASE_PRODUCTS.filter(p=>!hiddenItems.includes(p.id)).map(p=>{ p.eyebrow = moved[p.id] ? cleanKey(moved[p.id]) : p._origEyebrow; return p; });
+  const custom = (CATALOG.items||[]).map(sanitizeItem).filter(p=>p.id && p.eyebrow).map(p=>{ if(moved[p.id]) p.eyebrow=cleanKey(moved[p.id]); return p; });
+  const all = base.concat(custom).filter(p=>order.includes(p.eyebrow));
+  all.sort((a,b)=>order.indexOf(a.eyebrow)-order.indexOf(b.eyebrow));   // sort แบบ stable คงลำดับเดิมในหมวด
+  if(all.length) PRODUCTS.splice(0, PRODUCTS.length, ...all);
+  if(!getProduct(currentId)) currentId = PRODUCTS[0].id;
+}
+function rerenderAll(){
+  renderOverall();
+  if(inManage) showManage(); else if(inUploads) showUploads(); else if(inLibrary) renderNav(document.getElementById("searchInput").value);
+  else if(inHome) showHome(); else { renderNav(document.getElementById("searchInput").value); renderContent(); }
+}
+async function loadCatalog(){
+  if(!APPS_SCRIPT_URL) return;
+  try{
+    const r = await fetch(APPS_SCRIPT_URL+"?action=catalog");
+    const j = await r.json();
+    if(j.ok && j.catalog) CATALOG = Object.assign({v:1,cats:[],items:[],moved:{},hiddenItems:[]}, j.catalog);
+  }catch(e){}
+  catalogLoaded = true;
+  applyCatalog(); rerenderAll();
+}
+async function saveCatalog(summary){
+  CATALOG.updatedAt = new Date().toISOString();
+  await upApi({action:"saveCatalog", email:currentUser.email, name:currentUser.name, catalog:CATALOG, summary});
+  applyCatalog(); rerenderAll();
+  mgToast("บันทึกแล้ว ✓ ทุกคนจะเห็นเมื่อเปิดเว็บใหม่");
+}
+async function mgDo(fn, summary){
+  const snapshot = JSON.stringify(CATALOG);
+  try{ fn(); await saveCatalog(summary); }
+  catch(e){ CATALOG = JSON.parse(snapshot); applyCatalog(); rerenderAll(); alert("บันทึกไม่สำเร็จ: "+e.message); }
+}
+function mgToast(msg){
+  let t=document.getElementById("mgToast"); if(!t){ t=document.createElement("div"); t.id="mgToast"; t.className="mg-toast"; document.body.appendChild(t); }
+  t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2600);
+}
+function ensureCats(){ if(!CATALOG.cats || !CATALOG.cats.length) CATALOG.cats = catList(); }
+const catLabelOf = key => (catList().find(c=>c.key===key)||{label:key}).label;
+function allItemsForManage(){
+  const moved = CATALOG.moved||{}, hidden = CATALOG.hiddenItems||[];
+  return BASE_PRODUCTS.map(p=>({id:p.id,name:p.name,icon:p.icon,cat:moved[p.id]||p._origEyebrow,custom:false,hidden:hidden.includes(p.id)}))
+    .concat((CATALOG.items||[]).map(sanitizeItem).filter(p=>p.id).map(p=>({id:p.id,name:p.name,icon:p.icon,cat:moved[p.id]||p.eyebrow,custom:true,hidden:false,addedAt:p.addedAt})));
+}
+
+/* ----- การกระทำ ----- */
+function mgAddCat(){
+  const label = cleanTxt(document.getElementById("mgCatLabel").value);
+  if(!label){ alert("กรุณาใส่ชื่อหมวด"); return; }
+  const key = cleanKey(label) || ("CAT "+Date.now().toString(36).toUpperCase());
+  if(catList().some(c=>c.key===key)){ alert("มีหมวดชื่อนี้อยู่แล้ว"); return; }
+  return mgDo(()=>{ ensureCats(); CATALOG.cats.push({key,label,custom:true,addedAt:new Date().toISOString()}); }, "เพิ่มหมวด "+label);
+}
+function mgRenameCat(key){
+  const c = catList().find(x=>x.key===key); const label = prompt("ชื่อหมวดใหม่", c?c.label:""); if(!label||!cleanTxt(label)) return;
+  return mgDo(()=>{ ensureCats(); CATALOG.cats.find(x=>x.key===key).label = cleanTxt(label); }, "เปลี่ยนชื่อหมวด "+key+" เป็น "+label);
+}
+function mgMoveCat(key, dir){
+  return mgDo(()=>{ ensureCats(); const a=CATALOG.cats, i=a.findIndex(x=>x.key===key), j=i+dir; if(i<0||j<0||j>=a.length) return; [a[i],a[j]]=[a[j],a[i]]; }, "เลื่อนลำดับหมวด "+key);
+}
+function mgDeleteCat(key){
+  const c = catList().find(x=>x.key===key); if(!c) return;
+  const n = allItemsForManage().filter(i=>i.cat===key && !i.hidden).length;
+  if(c.custom){
+    if(!confirm("ลบหมวด \""+c.label+"\" ?"+(n?"\nอุปกรณ์ "+n+" รายการในหมวดนี้จะไม่แสดงบนเว็บด้วย (ย้ายไปหมวดอื่นก่อนได้)":""))) return;
+    return mgDo(()=>{ ensureCats(); CATALOG.cats = CATALOG.cats.filter(x=>x.key!==key); }, "ลบหมวด "+c.label);
+  }else{
+    if(!confirm("ซ่อนหมวด \""+c.label+"\" ?"+(n?"\nอุปกรณ์ "+n+" รายการในหมวดนี้จะถูกซ่อนด้วย":"")+"\n(หมวดเดิมของระบบ กดกู้คืนได้ภายหลัง)")) return;
+    return mgDo(()=>{ ensureCats(); CATALOG.cats.find(x=>x.key===key).hidden = true; }, "ซ่อนหมวด "+c.label);
+  }
+}
+function mgRestoreCat(key){ return mgDo(()=>{ ensureCats(); delete CATALOG.cats.find(x=>x.key===key).hidden; }, "กู้คืนหมวด "+key); }
+function mgMoveItem(id, cat){
+  const it = allItemsForManage().find(i=>i.id===id);
+  return mgDo(()=>{ CATALOG.moved = CATALOG.moved||{}; const orig = (BASE_PRODUCTS.find(p=>p.id===id)||{})._origEyebrow;
+    if(cat===orig) delete CATALOG.moved[id]; else CATALOG.moved[id]=cat; }, "ย้าย "+(it?it.name:id)+" ไปหมวด "+catLabelOf(cat));
+}
+function mgDeleteItem(id){
+  const it = allItemsForManage().find(i=>i.id===id); if(!it) return;
+  if(it.custom){
+    if(!confirm("ลบอุปกรณ์ \""+it.name+"\" ?")) return;
+    return mgDo(()=>{ CATALOG.items = CATALOG.items.filter(x=>x.id!==id); if(CATALOG.moved) delete CATALOG.moved[id]; }, "ลบอุปกรณ์ "+it.name);
+  }else{
+    if(!confirm("ซ่อน \""+it.name+"\" จากเว็บ?\n(บทเดิมของระบบ กดกู้คืนได้ภายหลัง)")) return;
+    return mgDo(()=>{ CATALOG.hiddenItems = (CATALOG.hiddenItems||[]).concat(id); }, "ซ่อนบท "+it.name);
+  }
+}
+function mgRestoreItem(id){ return mgDo(()=>{ CATALOG.hiddenItems = (CATALOG.hiddenItems||[]).filter(x=>x!==id); }, "กู้คืนบท "+id); }
+let mgEditId = null;
+function mgEditItem(id){ mgEditId = id; showManage(); const f=document.getElementById("mgItemForm"); if(f) f.scrollIntoView({behavior:"smooth",block:"start"}); }
+function mgSaveItem(){
+  const v = id => (document.getElementById(id).value||"").trim();
+  const name = cleanTxt(v("mgName")); if(!name){ alert("กรุณาใส่ชื่ออุปกรณ์"); return; }
+  const cat = v("mgCat"); if(!cat){ alert("กรุณาเลือกหมวด"); return; }
+  const docs = v("mgDocs").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{ const i=l.lastIndexOf("|"); return i>0 ? {title:l.slice(0,i).trim(), url:l.slice(i+1).trim()} : {title:"เอกสาร", url:l}; });
+  const bad = docs.filter(d=>!cleanUrl(d.url));
+  if(bad.length){ alert("ลิงก์เอกสารต้องขึ้นต้นด้วย https://\n"+bad.map(d=>d.url).join("\n")); return; }
+  for(const [f,l] of [["mgVideo","ลิงก์วิดีโอ"],["mgQuiz","ลิงก์แบบทดสอบ"]]) if(v(f) && !cleanUrl(v(f))){ alert(l+"ต้องขึ้นต้นด้วย https://"); return; }
+  const item = { eyebrow:cat, name, tagline:v("mgTagline"), description:v("mgDesc"), icon:v("mgIcon"), color:v("mgColor"),
+    howto: v("mgHowto").split("\n").map(s=>s.trim()).filter(Boolean), videoId:v("mgVideo"), docs, quizLink:v("mgQuiz") };
+  if(mgEditId){
+    return mgDo(()=>{ const it=CATALOG.items.find(x=>x.id===mgEditId); Object.assign(it,item); if(CATALOG.moved) delete CATALOG.moved[mgEditId]; mgEditId=null; }, "แก้ไขอุปกรณ์ "+name);
+  }else{
+    item.id = "c_"+Date.now().toString(36); item.addedAt = new Date().toISOString();
+    return mgDo(()=>{ CATALOG.items = (CATALOG.items||[]).concat(item); }, "เพิ่มอุปกรณ์ "+name+" ในหมวด "+catLabelOf(cat));
+  }
+}
+
+/* ----- หน้าจัดการ ----- */
+function showManage(){
+  if(!currentUser || !isAdmin(currentUser.email)){ showHome(); return; }
+  inManage = true; inUploads = false; inHome = false; inLibrary = false; closeMenu();
+  renderNav(document.getElementById("searchInput").value);
+  const cats = catList(), items = allItemsForManage();
+  const catOpts = sel => cats.filter(c=>!c.hidden).map(c=>`<option value="${esc(c.key)}"${c.key===sel?" selected":""}>${esc(c.label)}</option>`).join("");
+  const ed = mgEditId ? sanitizeItem((CATALOG.items||[]).find(x=>x.id===mgEditId)||{}) : null;
+  const edCat = ed ? ((CATALOG.moved||{})[mgEditId] || ed.eyebrow) : "";
+  const iconOpts = Object.keys(ICONS).filter(k=>!["arrow","arrowleft","check","upload","download","trash","play"].includes(k)).map(k=>`<option value="${k}"${ed&&ed.icon===k?" selected":""}>${k}</option>`).join("");
+  const colorOpts = COLOR_CHOICES.map((c,i)=>`<option value="${c}"${ed&&ed.color===c?" selected":""}>${["น้ำเงิน","ฟ้า","เขียว","ส้ม","แดง","เทา","ม่วง","ชมพู"][i]}</option>`).join("");
+  document.getElementById("contentArea").innerHTML = `
+    <div class="stack fade-in">
+      ${!catalogLoaded ? `<div class="soon-box">กำลังโหลดข้อมูลหมวดจากชีต…</div>` : ""}
+      <div class="card">
+        <h3 class="section-title">${svg("box")} จัดการหมวด &amp; อุปกรณ์</h3>
+        <p class="mg-hint">เพิ่ม/ลบ/ย้ายได้ที่นี่ บันทึกลงชีต SITEM Academy ทันที ทุกคนเห็นเมื่อเปิดเว็บใหม่ — ไม่ต้องอัปไฟล์ขึ้น GitHub · หมวดและบทเดิมของระบบจะ "ซ่อน" แทนการลบ (กู้คืนได้)</p>
+        <div class="mg-add"><input id="mgCatLabel" type="text" placeholder="ชื่อหมวดใหม่ เช่น Precision Air"><button class="btn btn-primary" onclick="mgAddCat()">+ เพิ่มหมวด</button></div>
+      </div>
+      ${cats.map((c,ci)=>{
+        const its = items.filter(i=>i.cat===c.key);
+        return `<div class="card mg-cat${c.hidden?" off":""}">
+          <div class="mg-cat-head">
+            <b>${esc(c.label)}</b>${c.custom&&isNewTime(c.addedAt)?'<span class="mg-new">ใหม่</span>':""}${c.hidden?'<span class="mg-off">ซ่อนอยู่</span>':""}
+            <span class="mg-count">${its.filter(i=>!i.hidden).length} รายการ</span>
+            <div class="mg-tools">
+              <button title="เลื่อนขึ้น" onclick="mgMoveCat('${esc(c.key)}',-1)"${ci===0?" disabled":""}>▲</button>
+              <button title="เลื่อนลง" onclick="mgMoveCat('${esc(c.key)}',1)"${ci===cats.length-1?" disabled":""}>▼</button>
+              <button onclick="mgRenameCat('${esc(c.key)}')">เปลี่ยนชื่อ</button>
+              ${c.hidden?`<button onclick="mgRestoreCat('${esc(c.key)}')">กู้คืน</button>`:`<button class="del" onclick="mgDeleteCat('${esc(c.key)}')">${c.custom?"ลบหมวด":"ซ่อนหมวด"}</button>`}
+            </div>
+          </div>
+          <div class="mg-items">
+            ${its.length ? its.map(i=>`<div class="mg-item${i.hidden?" off":""}">
+              <span class="mg-ic">${svg(i.icon)}</span><span class="mg-name">${esc(i.name)}</span>
+              ${i.custom?`<span class="mg-tag">${isNewTime(i.addedAt)?"ใหม่":"เพิ่มเอง"}</span>`:""}${i.hidden?'<span class="mg-off">ซ่อนอยู่</span>':""}
+              <select title="ย้ายไปหมวด" onchange="mgMoveItem('${i.id}',this.value)">${catOpts(i.cat)}</select>
+              ${i.custom?`<button onclick="mgEditItem('${i.id}')">แก้ไข</button>`:""}
+              ${i.hidden?`<button onclick="mgRestoreItem('${i.id}')">กู้คืน</button>`:`<button class="del" onclick="mgDeleteItem('${i.id}')">${i.custom?"ลบ":"ซ่อน"}</button>`}
+            </div>`).join("") : `<div class="mg-empty">ยังไม่มีอุปกรณ์ในหมวดนี้</div>`}
+          </div>
+        </div>`;}).join("")}
+      <div class="card" id="mgItemForm">
+        <h3 class="section-title">${svg("box")} ${ed?"แก้ไขอุปกรณ์: "+esc(ed.name):"เพิ่มอุปกรณ์ / บทเรียนใหม่"}</h3>
+        <div class="mg-form">
+          <div><label>หมวด *</label><select id="mgCat"><option value="">— เลือกหมวด —</option>${catOpts(edCat)}</select></div>
+          <div><label>ชื่ออุปกรณ์ *</label><input id="mgName" type="text" value="${ed?esc(ed.name):""}" placeholder="เช่น Vertiv Liebert PEX4"></div>
+          <div><label>คำอธิบายสั้น</label><input id="mgTagline" type="text" value="${ed?esc(ed.tagline):""}" placeholder="เช่น ตู้ปรับอากาศความแม่นยำสูง"></div>
+          <div class="two"><div><label>ไอคอน</label><select id="mgIcon">${iconOpts}</select></div><div><label>สี</label><select id="mgColor">${colorOpts}</select></div></div>
+          <div class="full"><label>รายละเอียด</label><textarea id="mgDesc" rows="3">${ed?esc(ed.description):""}</textarea></div>
+          <div class="full"><label>ขั้นตอนใช้งาน (บรรทัดละ 1 ข้อ)</label><textarea id="mgHowto" rows="3">${ed?esc(ed.howto.join("\n")):""}</textarea></div>
+          <div><label>ลิงก์วิดีโอ (YouTube / Google Drive)</label><input id="mgVideo" type="text" value="${ed?esc(ed.videoId):""}" placeholder="https://..."></div>
+          <div><label>ลิงก์แบบทดสอบ (Google Form)</label><input id="mgQuiz" type="text" value="${ed?esc(ed.quizLink||""):""}" placeholder="https://..."></div>
+          <div class="full"><label>เอกสาร (บรรทัดละ 1 ไฟล์ รูปแบบ: ชื่อ | ลิงก์)</label><textarea id="mgDocs" rows="3" placeholder="คู่มือติดตั้ง | https://drive.google.com/...">${ed?esc(ed.docs.map(d=>d.title+" | "+d.url).join("\n")):""}</textarea></div>
+        </div>
+        <p class="mg-hint">อัปคลิป/ไฟล์ของอุปกรณ์นี้เพิ่มได้ที่เมนู "คลิป &amp; ไฟล์อัปโหลด" แล้วเลือกผูกกับบทนี้</p>
+        <div style="display:flex;gap:10px;margin-top:6px">
+          <button class="btn btn-primary" onclick="mgSaveItem()">${ed?"บันทึกการแก้ไข":"+ เพิ่มอุปกรณ์"}</button>
+          ${ed?`<button class="btn btn-ghost" onclick="mgEditId=null;showManage()">ยกเลิก</button>`:""}
+        </div>
+      </div>
+    </div>`;
+}
+document.getElementById("mgBtn").onclick = ()=>{ mgEditId=null; showManage(); };
+
+/* ----- การ์ด "เพิ่มล่าสุด" บนหน้าแรก ----- */
+function recentAddsHtml(){
+  const rows = [];
+  catList().filter(c=>c.custom && !c.hidden && isNewTime(c.addedAt)).forEach(c=>{
+    const first = PRODUCTS.find(p=>p.eyebrow===c.key);
+    rows.push({t:c.addedAt, html:`<span class="ra-k">หมวดใหม่</span><b>${esc(c.label)}</b>`, on: first?`selectProduct('${first.id}')`:""});
+  });
+  PRODUCTS.filter(p=>p.custom && isNewTime(p.addedAt)).forEach(p=>rows.push({t:p.addedAt, html:`<span class="ra-k">อุปกรณ์ใหม่</span><b>${esc(p.name)}</b><span class="ra-sub">${esc(catLabelOf(p.eyebrow))}</span>`, on:`selectProduct('${p.id}')`}));
+  (typeof UPLOADS!=="undefined"?UPLOADS:[]).filter(u=>isNewTime(u.time)).slice(0,6).forEach(u=>rows.push({t:u.time, html:`<span class="ra-k ${u.kind==="video"?"v":"d"}">${u.kind==="video"?"คลิปใหม่":"เอกสารใหม่"}</span><b>${esc(u.title||u.fileName)}</b><span class="ra-sub">${esc(u.by)}</span>`, on:`openMedia('${safeId(u.id)}')`}));
+  if(!rows.length) return "";
+  rows.sort((a,b)=>new Date(b.t)-new Date(a.t));
+  return `<div class="card">
+    <h3 class="section-title">${svg("check")} เพิ่มล่าสุด</h3>
+    <div class="ra-list">${rows.slice(0,8).map(r=>`<button class="ra-item" ${r.on?`onclick="${r.on}"`:"disabled"}>${r.html}<span class="ra-t">${fmtDate(r.t)}</span></button>`).join("")}</div>
+  </div>`;
+}
+
 /* ============================================================ 9) ระบบล็อกอิน ============================================================ */
 const SITEM_DOMAIN = "@sitem.co.th";
 const ADMIN_EMAILS = ["poowadolk@sitem.co.th"];   // อีเมลแอดมิน (เพิ่ม/ลดได้)
@@ -747,10 +1295,12 @@ function showApp(user){
   const av = document.getElementById("userAvatar");
   av.innerHTML = user.picture ? `<img src="${esc(user.picture)}" alt="">` : esc(initialsOf(user.name));
   document.getElementById("adminBtn").style.display = isAdmin(user.email) ? "inline-block" : "none";
+  document.getElementById("mgBtn").style.display = isAdmin(user.email) ? "" : "none";
   document.getElementById("loginScreen").classList.add("hidden");
   document.getElementById("appLayout").classList.add("show");
   loadProgress();                 // โหลดความคืบหน้าของผู้ใช้คนนี้
   renderOverall(); showHome();
+  uploadsLoaded = false; UPLOADS = []; loadUploads(); loadCatalog();   // โหลดรายการคลิป/ไฟล์ที่อัปโหลด
 }
 function logout(){
   localStorage.removeItem("sitem_user");
