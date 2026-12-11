@@ -159,12 +159,17 @@ button{font-family:inherit;cursor:pointer;}
 .video-meta .vm-t{flex:1;min-width:0;}
 .vfs-btn{flex-shrink:0;font-family:inherit;font-size:13px;font-weight:600;padding:7px 14px;border:1px solid var(--border-default);border-radius:var(--radius-pill);background:#fff;color:var(--color-primary);cursor:pointer;white-space:nowrap;}
 .vfs-btn:hover{border-color:var(--color-primary);background:var(--color-primary-soft);}
-/* เต็มจอสำรอง (iPhone ที่ไม่รองรับ fullscreen ของ element) */
-.vfs-on{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;padding:0!important;margin:0!important;border-radius:0!important;z-index:2000!important;background:#000!important;}
-.vfs-on iframe{position:absolute;inset:0;width:100%;height:100%;}
-.vfs-close{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:2001;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:24px;line-height:1;cursor:pointer;}
-.vfs-hint{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2001;background:rgba(0,0,0,.65);color:#fff;font-size:12.5px;padding:6px 12px;border-radius:99px;pointer-events:none;}
-body.vfs-lock{overflow:hidden;}
+/* ตัวเล่นวิดีโอเต็มจอ (iPhone ที่เว็บสั่งเต็มจอไม่ได้) */
+.vplayer{position:fixed;inset:0;z-index:3000;background:#000;display:flex;flex-direction:column;}
+.vplayer .vp-bar{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 10px) 6px calc(env(safe-area-inset-left) + 10px);background:#000;color:#fff;flex-shrink:0;}
+.vplayer .vp-t{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.9;}
+.vplayer .vp-btn{font-family:inherit;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:99px;padding:8px 14px;text-decoration:none;white-space:nowrap;cursor:pointer;}
+.vplayer .vp-x{width:38px;height:38px;padding:0;font-size:24px;line-height:38px;text-align:center;}
+.vplayer .vp-stage{flex:1;position:relative;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
+.vplayer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.vplayer .vp-hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);background:rgba(255,255,255,.16);color:#fff;font-size:13px;padding:7px 14px;border-radius:99px;pointer-events:none;white-space:nowrap;}
+@media(orientation:landscape){ .vplayer .vp-hint{display:none;} .vplayer .vp-bar{padding-top:6px;padding-bottom:4px;} }
+body.vp-lock{overflow:hidden;}
 .video-meta .pill{font-family:var(--font-mono);background:var(--surface-sunken);color:var(--text-body);padding:3px 9px;border-radius:var(--radius-pill);font-size:12px;}
 .doc-list{display:flex;flex-direction:column;gap:8px;}
 .doc-item{display:flex;align-items:center;gap:11px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:12px 14px;text-decoration:none;color:var(--text-body);transition:border var(--dur-fast),background var(--dur-fast);}
@@ -543,7 +548,7 @@ const ICONS = {
 const svg = (name,fill="none")=>`<svg viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||''}</svg>`;
 
 /* ============================================================ 3) STATE + HELPERS ============================================================ */
-const APP_VERSION = "1.6";  // เวอร์ชันเว็บ — เพิ่มเลขนี้ทุกครั้งที่อัปไฟล์ขึ้นจริง (เช่น 1.1 -> 1.2) เพื่อเช็กว่าเว็บที่เห็นเป็นเวอร์ชันล่าสุดหรือยัง
+const APP_VERSION = "1.7";  // เวอร์ชันเว็บ — เพิ่มเลขนี้ทุกครั้งที่อัปไฟล์ขึ้นจริง (เช่น 1.1 -> 1.2) เพื่อเช็กว่าเว็บที่เห็นเป็นเวอร์ชันล่าสุดหรือยัง
 const LIBRARY_URL = "https://forworkbyarm.github.io/LibraryByArm/";  // ลิงก์คลังเอกสาร
 let currentId = PRODUCTS[0].id;
 let inLibrary = false;
@@ -565,7 +570,7 @@ function embedUrl(raw){
   }
   const yt = v.match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{6,})/);
   const id = yt ? yt[1] : v;
-  return "https://www.youtube.com/embed/"+id;
+  return "https://www.youtube.com/embed/"+id+"?rel=0&playsinline=0";   // playsinline=0: iPhone กดเล่นแล้วเปิดตัวเล่นวิดีโอเต็มจอของเครื่อง
 }
 function videoEmbed(p){
   return embedUrl(p.videoId || p.video || "");
@@ -1386,31 +1391,53 @@ function recentAddsHtml(){
   </div>`;
 }
 
-/* ----- ปุ่มดูวิดีโอเต็มจอ (มือถือ: Google Drive ไม่มีปุ่มเต็มจอในหน้าเว็บ) ----- */
+/* ----- ปุ่มดูวิดีโอเต็มจอ -----
+   คอม / iPad / Android: ใช้เต็มจอจริงของเบราว์เซอร์
+   iPhone (เว็บสั่งเต็มจอไม่ได้): เปิดตัวเล่นเต็มหน้าจอของเราเอง ทับทุกอย่าง + ปุ่มเปิดในแอป Drive */
 function videoFull(btn){
   const mm = btn.closest(".mm-box"), meta = btn.closest(".video-meta");
   const box = mm ? mm.querySelector(".mm-frame") : (meta ? meta.previousElementSibling : null);
   if(!box) return;
-  const req = box.requestFullscreen || box.webkitRequestFullscreen;
-  const lockLandscape = ()=>{ try{ screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(()=>{}); }catch(e){} };
-  if(req){
-    try{
-      const r = req.call(box);
-      if(r && r.then){ r.then(lockLandscape).catch(()=>fakeFull(box)); } else lockLandscape();
-      return;
-    }catch(e){}
-  }
-  fakeFull(box);
+  const fr = box.querySelector("iframe"); if(!fr) return;
+  const title = mm ? (mm.querySelector(".mm-head b")||{}).textContent : (meta.querySelector(".vm-t")||{}).textContent;
+  const canNative = (document.fullscreenEnabled || document.webkitFullscreenEnabled) && (box.requestFullscreen || box.webkitRequestFullscreen);
+  if(!canNative){ openPlayer(fr, title); return; }
+  try{
+    const r = (box.requestFullscreen || box.webkitRequestFullscreen).call(box);
+    const lock = ()=>{ try{ screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(()=>{}); }catch(e){} };
+    if(r && r.then) r.then(lock).catch(()=>openPlayer(fr, title)); else lock();
+    setTimeout(()=>{ if(!(document.fullscreenElement || document.webkitFullscreenElement) && !document.querySelector(".vplayer")) openPlayer(fr, title); }, 600);
+  }catch(e){ openPlayer(fr, title); }
 }
-function fakeFull(box){
-  box.classList.add("vfs-on"); document.body.classList.add("vfs-lock");
-  const x = document.createElement("button"); x.className="vfs-close"; x.innerHTML="×"; x.title="ออกจากเต็มจอ";
-  const h = document.createElement("div"); h.className="vfs-hint"; h.textContent="หมุนมือถือเป็นแนวนอนเพื่อดูเต็มจอ";
-  const done = ()=>{ box.classList.remove("vfs-on"); document.body.classList.remove("vfs-lock"); x.remove(); h.remove(); document.removeEventListener("keydown",esc1); };
-  const esc1 = e=>{ if(e.key==="Escape") done(); };
-  x.onclick = done; document.addEventListener("keydown",esc1);
-  document.body.appendChild(x); document.body.appendChild(h);
-  setTimeout(()=>h.remove(), 3500);
+function driveIdOf(src){ const m = String(src||"").match(/drive\.google\.com\/file\/d\/([^/?#]+)/); return m ? m[1] : ""; }
+function openPlayer(fr, title){
+  if(document.querySelector(".vplayer")) return;
+  const src = fr.getAttribute("src") || fr.src;
+  const did = driveIdOf(src);
+  if(did){                                   // คลิป Google Drive บน iPhone: เปิดในแอป Drive / ตัวเล่นของ Drive (ได้ตัวเล่นวิดีโอจริงของเครื่อง)
+    window.open("https://drive.google.com/file/d/"+did+"/view", "_blank", "noopener");
+    return;
+  }
+  fr.dataset.vpSrc = src; fr.setAttribute("src","about:blank");          // หยุดตัวเดิม กันเสียงซ้อน
+  const ov = document.createElement("div"); ov.className = "vplayer";
+  ov.innerHTML = `<div class="vp-bar"><span class="vp-t">${esc(title||"วิดีโอ")}</span>
+      ${did ? `<a class="vp-btn" href="https://drive.google.com/file/d/${did}/view" target="_blank" rel="noopener">เปิดในแอป Drive</a>` : ""}
+      <button class="vp-btn vp-x" title="ปิด" aria-label="ปิด">×</button></div>
+    <div class="vp-stage"><iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      <div class="vp-hint">↻ หมุนมือถือเป็นแนวนอนเพื่อดูเต็มจอ</div></div>`;
+  document.body.appendChild(ov); document.body.classList.add("vp-lock");
+  const hint = ov.querySelector(".vp-hint"); setTimeout(()=>hint && hint.remove(), 5000);
+  const close = (fromPop)=>{
+    if(!ov.isConnected) return;
+    ov.remove(); document.body.classList.remove("vp-lock");
+    if(fr.dataset.vpSrc){ fr.setAttribute("src", fr.dataset.vpSrc); delete fr.dataset.vpSrc; }
+    window.removeEventListener("popstate", onPop); document.removeEventListener("keydown", onKey);
+    if(!fromPop && history.state && history.state.vplayer) history.back();
+  };
+  const onPop = ()=>close(true), onKey = e=>{ if(e.key==="Escape") close(); };
+  ov.querySelector(".vp-x").onclick = ()=>close();
+  try{ history.pushState({vplayer:1}, ""); }catch(e){}                    // ปัดย้อนกลับ (back) = ปิดตัวเล่น
+  window.addEventListener("popstate", onPop); document.addEventListener("keydown", onKey);
 }
 document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement){ try{ screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); }catch(e){} } });
 
