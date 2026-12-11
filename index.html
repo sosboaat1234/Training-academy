@@ -257,6 +257,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .mg-items{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
 .mg-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--radius-md);background:var(--slate-50);}
 .mg-item.off{opacity:.55;}
+.mg-ord{display:flex;flex-direction:column;gap:2px;flex-shrink:0;}
+.mg-item .mg-ord button{padding:0 6px;font-size:9px;line-height:13px;height:14px;}
+.mg-item .mg-ord button:disabled{opacity:.3;cursor:default;}
 .mg-ic{width:26px;height:26px;border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--text-muted);flex-shrink:0;}
 .mg-ic svg{width:15px;height:15px;}
 .mg-name{flex:1;min-width:0;font-size:14px;color:var(--text-strong);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -486,7 +489,7 @@ const ICONS = {
 const svg = (name,fill="none")=>`<svg viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||''}</svg>`;
 
 /* ============================================================ 3) STATE + HELPERS ============================================================ */
-const APP_VERSION = "1.2";  // เวอร์ชันเว็บ — เพิ่มเลขนี้ทุกครั้งที่อัปไฟล์ขึ้นจริง (เช่น 1.1 -> 1.2) เพื่อเช็กว่าเว็บที่เห็นเป็นเวอร์ชันล่าสุดหรือยัง
+const APP_VERSION = "1.4";  // เวอร์ชันเว็บ — เพิ่มเลขนี้ทุกครั้งที่อัปไฟล์ขึ้นจริง (เช่น 1.1 -> 1.2) เพื่อเช็กว่าเว็บที่เห็นเป็นเวอร์ชันล่าสุดหรือยัง
 const LIBRARY_URL = "https://forworkbyarm.github.io/LibraryByArm/";  // ลิงก์คลังเอกสาร
 let currentId = PRODUCTS[0].id;
 let inLibrary = false;
@@ -1078,6 +1081,7 @@ function sanitizeItem(it){
     docs: (Array.isArray(it.docs)?it.docs:[]).map(d=>({title:cleanTxt(d.title).slice(0,150)||"เอกสาร", url:cleanUrl(d.url)})).filter(d=>d.url).slice(0,30),
     quizLink: cleanUrl(it.quizLink) || null };
 }
+function orderIdx(cat,id){ const o=((CATALOG.itemOrder||{})[cat])||[]; const i=o.indexOf(id); return i<0?1e6:i; }
 function applyCatalog(){
   const cats = catList();
   const visible = cats.filter(c=>!c.hidden);
@@ -1087,7 +1091,7 @@ function applyCatalog(){
   const base = BASE_PRODUCTS.filter(p=>!hiddenItems.includes(p.id)).map(p=>{ p.eyebrow = moved[p.id] ? cleanKey(moved[p.id]) : p._origEyebrow; return p; });
   const custom = (CATALOG.items||[]).map(sanitizeItem).filter(p=>p.id && p.eyebrow).map(p=>{ if(moved[p.id]) p.eyebrow=cleanKey(moved[p.id]); return p; });
   const all = base.concat(custom).filter(p=>order.includes(p.eyebrow));
-  all.sort((a,b)=>order.indexOf(a.eyebrow)-order.indexOf(b.eyebrow));   // sort แบบ stable คงลำดับเดิมในหมวด
+  all.sort((a,b)=>(order.indexOf(a.eyebrow)-order.indexOf(b.eyebrow)) || (orderIdx(a.eyebrow,a.id)-orderIdx(b.eyebrow,b.id)));   // sort แบบ stable คงลำดับเดิมในหมวด
   if(all.length) PRODUCTS.splice(0, PRODUCTS.length, ...all);
   if(!getProduct(currentId)) currentId = PRODUCTS[0].id;
 }
@@ -1171,6 +1175,13 @@ function mgDeleteItem(id){
     return mgDo(()=>{ CATALOG.hiddenItems = (CATALOG.hiddenItems||[]).concat(id); }, "ซ่อนบท "+it.name);
   }
 }
+function mgMoveItemOrder(id, cat, dir){
+  const ids = allItemsForManage().filter(i=>i.cat===cat).sort((a,b)=>orderIdx(cat,a.id)-orderIdx(cat,b.id)).map(i=>i.id);
+  const i = ids.indexOf(id), j = i+dir; if(i<0||j<0||j>=ids.length) return;
+  [ids[i],ids[j]] = [ids[j],ids[i]];
+  const it = allItemsForManage().find(x=>x.id===id);
+  return mgDo(()=>{ CATALOG.itemOrder = CATALOG.itemOrder||{}; CATALOG.itemOrder[cat] = ids; }, "เลื่อนลำดับ "+(it?it.name:id)+" ในหมวด "+catLabelOf(cat));
+}
 function mgRestoreItem(id){ return mgDo(()=>{ CATALOG.hiddenItems = (CATALOG.hiddenItems||[]).filter(x=>x!==id); }, "กู้คืนบท "+id); }
 let mgEditId = null;
 function mgEditItem(id){ mgEditId = id; showManage(); const f=document.getElementById("mgItemForm"); if(f) f.scrollIntoView({behavior:"smooth",block:"start"}); }
@@ -1212,7 +1223,7 @@ function showManage(){
         <div class="mg-add"><input id="mgCatLabel" type="text" placeholder="ชื่อหมวดใหม่ เช่น Precision Air"><button class="btn btn-primary" onclick="mgAddCat()">+ เพิ่มหมวด</button></div>
       </div>
       ${cats.map((c,ci)=>{
-        const its = items.filter(i=>i.cat===c.key);
+        const its = items.filter(i=>i.cat===c.key).sort((a,b)=>orderIdx(c.key,a.id)-orderIdx(c.key,b.id));
         return `<div class="card mg-cat${c.hidden?" off":""}">
           <div class="mg-cat-head">
             <b>${esc(c.label)}</b>${c.custom&&isNewTime(c.addedAt)?'<span class="mg-new">ใหม่</span>':""}${c.hidden?'<span class="mg-off">ซ่อนอยู่</span>':""}
@@ -1225,7 +1236,8 @@ function showManage(){
             </div>
           </div>
           <div class="mg-items">
-            ${its.length ? its.map(i=>`<div class="mg-item${i.hidden?" off":""}">
+            ${its.length ? its.map((i,ii)=>`<div class="mg-item${i.hidden?" off":""}">
+              <span class="mg-ord"><button title="เลื่อนขึ้น" onclick="mgMoveItemOrder('${i.id}','${esc(c.key)}',-1)"${ii===0?" disabled":""}>▲</button><button title="เลื่อนลง" onclick="mgMoveItemOrder('${i.id}','${esc(c.key)}',1)"${ii===its.length-1?" disabled":""}>▼</button></span>
               <span class="mg-ic">${svg(i.icon)}</span><span class="mg-name">${esc(i.name)}</span>
               ${i.custom?`<span class="mg-tag">${isNewTime(i.addedAt)?"ใหม่":"เพิ่มเอง"}</span>`:""}${i.hidden?'<span class="mg-off">ซ่อนอยู่</span>':""}
               <select title="ย้ายไปหมวด" onchange="mgMoveItem('${i.id}',this.value)">${catOpts(i.cat)}</select>
@@ -1234,6 +1246,7 @@ function showManage(){
             </div>`).join("") : `<div class="mg-empty">ยังไม่มีอุปกรณ์ในหมวดนี้</div>`}
           </div>
         </div>`;}).join("")}
+      ${adminCardHtml()}
       <div class="card" id="mgItemForm">
         <h3 class="section-title">${svg("box")} ${ed?"แก้ไขอุปกรณ์: "+esc(ed.name):"เพิ่มอุปกรณ์ / บทเรียนใหม่"}</h3>
         <div class="mg-form">
@@ -1257,6 +1270,51 @@ function showManage(){
 }
 document.getElementById("mgBtn").onclick = ()=>{ mgEditId=null; showManage(); };
 
+/* ----- รายชื่อแอดมิน (โหลดจากชีต แท็บ Admins) ----- */
+function applyAdminUI(){
+  if(!currentUser) return;
+  const a = isAdmin(currentUser.email);
+  document.getElementById("adminBtn").style.display = a ? "inline-block" : "none";
+  document.getElementById("mgBtn").style.display = a ? "" : "none";
+}
+async function loadAdmins(){
+  if(!APPS_SCRIPT_URL) return;
+  try{
+    const j = await (await fetch(APPS_SCRIPT_URL+"?action=admins")).json();
+    if(j.ok && Array.isArray(j.admins)){
+      ADMIN_EMAILS.splice(0, ADMIN_EMAILS.length, ...j.admins.map(e=>String(e).toLowerCase()));
+      if(Array.isArray(j.owners)) ADMIN_OWNERS = j.owners.map(e=>String(e).toLowerCase());
+      applyAdminUI();
+      if(inManage || inUploads) rerenderAll();
+    }
+  }catch(e){}
+}
+async function saveAdmins(list, summary){
+  const j = await upApi({action:"saveAdmins", email:currentUser.email, name:currentUser.name, admins:list.filter(e=>!ADMIN_OWNERS.includes(e)), summary});
+  ADMIN_EMAILS.splice(0, ADMIN_EMAILS.length, ...j.admins);
+  applyAdminUI(); mgToast("บันทึกรายชื่อแอดมินแล้ว ✓");
+  if(!isAdmin(currentUser.email)) showHome(); else showManage();
+}
+function mgAddAdmin(){
+  const e = (document.getElementById("mgAdminEmail").value||"").trim().toLowerCase();
+  if(!/^[a-z0-9._%+-]+@sitem\.co\.th$/.test(e)){ alert("กรุณาใส่อีเมลบริษัทที่ลงท้ายด้วย @sitem.co.th"); return; }
+  if(ADMIN_EMAILS.includes(e)){ alert("อีเมลนี้เป็นแอดมินอยู่แล้ว"); return; }
+  return saveAdmins(ADMIN_EMAILS.concat(e), "เพิ่มแอดมิน "+e).catch(err=>alert("บันทึกไม่สำเร็จ: "+err.message));
+}
+function mgRemoveAdmin(e){
+  if(ADMIN_OWNERS.includes(e)) return;
+  if(!confirm("เอา "+e+" ออกจากแอดมิน?"+(e===currentUser.email?"\n(นี่คือบัญชีของคุณเอง — คุณจะหมดสิทธิ์จัดการทันที)":""))) return;
+  return saveAdmins(ADMIN_EMAILS.filter(x=>x!==e), "เอาแอดมิน "+e+" ออก").catch(err=>alert("บันทึกไม่สำเร็จ: "+err.message));
+}
+function adminCardHtml(){
+  return `<div class="card">
+    <h3 class="section-title">${svg("check")} แอดมิน</h3>
+    <p class="mg-hint">แอดมินเห็นเมนูนี้ ลบไฟล์ของทุกคนได้ และเพิ่ม/ลบหมวดได้ · เพิ่มได้ที่นี่ หรือพิมพ์อีเมลในแท็บ "Admins" ของชีต SITEM Academy ก็ได้ · คนที่ถูกเพิ่มต้องล็อกอินใหม่ (หรือรีเฟรช) ถึงจะเห็นเมนู</p>
+    <div class="mg-items">${ADMIN_EMAILS.map(e=>`<div class="mg-item"><span class="mg-name">${esc(e)}</span>${ADMIN_OWNERS.includes(e)?'<span class="mg-tag">แอดมินหลัก</span>':`<button class="del" onclick="mgRemoveAdmin('${esc(e)}')">เอาออก</button>`}</div>`).join("")}</div>
+    <div class="mg-add" style="margin-top:10px"><input id="mgAdminEmail" type="email" placeholder="อีเมล เช่น somchai@sitem.co.th"><button class="btn btn-primary" onclick="mgAddAdmin()">+ เพิ่มแอดมิน</button></div>
+  </div>`;
+}
+
 /* ----- การ์ด "เพิ่มล่าสุด" บนหน้าแรก ----- */
 function recentAddsHtml(){
   const rows = [];
@@ -1276,7 +1334,8 @@ function recentAddsHtml(){
 
 /* ============================================================ 9) ระบบล็อกอิน ============================================================ */
 const SITEM_DOMAIN = "@sitem.co.th";
-const ADMIN_EMAILS = ["poowadolk@sitem.co.th"];   // อีเมลแอดมิน (เพิ่ม/ลดได้)
+const ADMIN_EMAILS = ["poowadolk@sitem.co.th"];   // แอดมินหลัก — แอดมินคนอื่นเพิ่มได้จากหน้าเว็บ (จัดการหมวด & อุปกรณ์) หรือแท็บ "Admins" ในชีต
+let ADMIN_OWNERS = ADMIN_EMAILS.slice();
 const isAdmin = email => ADMIN_EMAILS.map(x=>x.toLowerCase()).includes((email||"").toLowerCase());
 const GOOGLE_CLIENT_ID = "153619259603-pc7cuamp045984cd1rfpgoefv3j7pnkc.apps.googleusercontent.com";
 const GOOGLE_ONLY = true;   // true = เข้าได้เฉพาะ Google (ซ่อนช่องกรอกอีเมล)
@@ -1300,7 +1359,7 @@ function showApp(user){
   document.getElementById("appLayout").classList.add("show");
   loadProgress();                 // โหลดความคืบหน้าของผู้ใช้คนนี้
   renderOverall(); showHome();
-  uploadsLoaded = false; UPLOADS = []; loadUploads(); loadCatalog();   // โหลดรายการคลิป/ไฟล์ที่อัปโหลด
+  uploadsLoaded = false; UPLOADS = []; loadUploads(); loadCatalog(); loadAdmins();   // โหลดรายการคลิป/ไฟล์ที่อัปโหลด
 }
 function logout(){
   localStorage.removeItem("sitem_user");
