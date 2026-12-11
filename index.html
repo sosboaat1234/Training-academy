@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>SITEM Academy — ระบบเรียนรู้ผลิตภัณฑ์และอุปกรณ์</title>
 <meta name="description" content="SITEM Academy — ระบบเรียนรู้ผลิตภัณฑ์และอุปกรณ์ Data Center สำหรับพนักงาน SITEM" />
 <link rel="icon" href="sitem-mark.png" />
@@ -172,6 +172,7 @@ body.vfs-lock{overflow:hidden;}
 .doc-item .di-ic{color:var(--color-accent);display:flex;}
 .doc-item .di-ic svg{width:20px;height:20px;}
 .doc-item span{flex:1;font-size:14.5px;}
+.doc-item span.di-ic,.doc-item span.di-go{flex:0 0 auto;}
 .doc-item .di-go{color:var(--text-faint);display:flex;}
 .doc-item .di-go svg{width:16px;height:16px;}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;font-weight:600;font-size:15px;padding:11px 22px;border-radius:var(--radius-md);text-decoration:none;transition:background var(--dur-fast),box-shadow var(--dur-fast),transform var(--dur-fast);}
@@ -361,7 +362,50 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .login-card{max-width:100%;}
   .dash-hero{padding:20px;}
   .dash-hero .ring2{width:80px;height:80px;margin-left:0;}
+  .sidebar{height:100dvh;padding-bottom:env(safe-area-inset-bottom);overflow-y:auto;-webkit-overflow-scrolling:touch;}
 }
+/* ----- มือถือ (จอแคบ) ----- */
+@media(max-width:600px){
+  .topbar{gap:6px;padding:0 10px;}
+  .bell{display:none;}
+  .search{min-width:0;}
+  .search input{font-size:16px;}            /* กัน iPhone ซูมเข้าเองตอนแตะช่องค้นหา */
+  .who{gap:6px;}
+  .adminbtn{padding:6px 10px!important;font-size:12px!important;}
+  .logout{margin-left:2px;padding:6px 8px;}
+  .content{padding:14px 10px 40px;}
+  .card{padding:16px;}
+  .stat-grid{gap:10px;}
+  .video-meta{flex-wrap:wrap;}
+  .video-meta .vm-t{flex:1 1 140px;}
+  .vfs-btn{padding:9px 16px;}
+  .up-item{gap:10px;padding:9px 10px;}
+  .up-thumb{width:40px;height:40px;}
+  .up-act{gap:4px;}
+  .mm-box{max-height:100dvh;border-radius:var(--radius-md);}
+  .media-modal{padding:8px;}
+  .mm-frame{height:min(60vh,420px);}
+  .mg-cat-head .mg-tools{margin-left:0;width:100%;}
+  .mg-item{display:grid;grid-template-columns:auto auto 1fr;grid-template-areas:"ord ic name" "ord sel act";row-gap:6px;column-gap:8px;align-items:center;}
+  .mg-item .mg-ord{grid-area:ord;}
+  .mg-item .mg-ic{grid-area:ic;}
+  .mg-item .mg-name{grid-area:name;white-space:normal;}
+  .mg-item select{grid-column:2 / 4;max-width:none;width:100%;}
+  .mg-item .mg-tag,.mg-item .mg-off{justify-self:start;grid-column:3;}
+  .mg-item > button{grid-column:2 / 4;justify-self:end;}
+  .mg-add .btn{width:100%;}
+}
+/* ----- จอสัมผัส (มือถือ / iPad): ปุ่มใหญ่ขึ้นให้กดง่าย ----- */
+@media(pointer:coarse){
+  .mg-item .mg-ord{gap:4px;}
+  .mg-item .mg-ord button{width:34px;height:26px;font-size:12px;line-height:24px;padding:0;}
+  .mg-tools button,.mg-item button{min-height:36px;padding:6px 12px;}
+  .up-btn{width:40px;height:40px;}
+  .uq-x{font-size:24px;padding:0 6px;}
+  .mm-x{font-size:30px;}
+  .dropzone .dz-mouse{display:none;}
+}
+@media(pointer:fine){ .dropzone .dz-touch{display:none;} }
 </style>
 </head>
 
@@ -499,7 +543,7 @@ const ICONS = {
 const svg = (name,fill="none")=>`<svg viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||''}</svg>`;
 
 /* ============================================================ 3) STATE + HELPERS ============================================================ */
-const APP_VERSION = "1.5";  // เวอร์ชันเว็บ — เพิ่มเลขนี้ทุกครั้งที่อัปไฟล์ขึ้นจริง (เช่น 1.1 -> 1.2) เพื่อเช็กว่าเว็บที่เห็นเป็นเวอร์ชันล่าสุดหรือยัง
+const APP_VERSION = "1.6";  // เวอร์ชันเว็บ — เพิ่มเลขนี้ทุกครั้งที่อัปไฟล์ขึ้นจริง (เช่น 1.1 -> 1.2) เพื่อเช็กว่าเว็บที่เห็นเป็นเวอร์ชันล่าสุดหรือยัง
 const LIBRARY_URL = "https://forworkbyarm.github.io/LibraryByArm/";  // ลิงก์คลังเอกสาร
 let currentId = PRODUCTS[0].id;
 let inLibrary = false;
@@ -984,7 +1028,7 @@ function showUploads(){
         <label class="dropzone" id="dropZone">
           <input type="file" id="upInput" multiple accept="${UPLOAD_ACCEPT}" hidden>
           <div class="dz-ic">${svg("upload")}</div>
-          <b>ลากไฟล์มาวาง หรือคลิกเพื่อเลือกไฟล์</b>
+          <b><span class="dz-mouse">ลากไฟล์มาวาง หรือคลิกเพื่อเลือกไฟล์</span><span class="dz-touch">แตะเพื่อเลือกไฟล์จากเครื่อง</span></b>
           <span>คลิปวิดีโอ, PDF, Word, Excel, PowerPoint, รูปภาพ · ไม่เกิน ${UPLOAD_MAX_MB} MB ต่อไฟล์</span>
         </label>
         <div class="up-form">
