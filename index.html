@@ -156,6 +156,15 @@ button{font-family:inherit;cursor:pointer;}
 .video-wrap{position:relative;width:100%;padding-top:56.25%;border-radius:var(--radius-md);overflow:hidden;background:#000;box-shadow:var(--shadow-md);}
 .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
 .video-meta{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--text-muted);}
+.video-meta .vm-t{flex:1;min-width:0;}
+.vfs-btn{flex-shrink:0;font-family:inherit;font-size:13px;font-weight:600;padding:7px 14px;border:1px solid var(--border-default);border-radius:var(--radius-pill);background:#fff;color:var(--color-primary);cursor:pointer;white-space:nowrap;}
+.vfs-btn:hover{border-color:var(--color-primary);background:var(--color-primary-soft);}
+/* เต็มจอสำรอง (iPhone ที่ไม่รองรับ fullscreen ของ element) */
+.vfs-on{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;padding:0!important;margin:0!important;border-radius:0!important;z-index:2000!important;background:#000!important;}
+.vfs-on iframe{position:absolute;inset:0;width:100%;height:100%;}
+.vfs-close{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:2001;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:24px;line-height:1;cursor:pointer;}
+.vfs-hint{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2001;background:rgba(0,0,0,.65);color:#fff;font-size:12.5px;padding:6px 12px;border-radius:99px;pointer-events:none;}
+body.vfs-lock{overflow:hidden;}
 .video-meta .pill{font-family:var(--font-mono);background:var(--surface-sunken);color:var(--text-body);padding:3px 9px;border-radius:var(--radius-pill);font-size:12px;}
 .doc-list{display:flex;flex-direction:column;gap:8px;}
 .doc-item{display:flex;align-items:center;gap:11px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:12px 14px;text-decoration:none;color:var(--text-body);transition:border var(--dur-fast),background var(--dur-fast);}
@@ -233,7 +242,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .mm-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border-subtle);}
 .mm-head b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-strong);}
 .mm-x{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--text-muted);padding:0 4px;}
-.mm-box iframe{width:100%;height:min(72vh,620px);border:0;display:block;background:#111;}
+.mm-frame{position:relative;width:100%;height:min(72vh,620px);background:#111;}
+.mm-box iframe{width:100%;height:100%;border:0;display:block;background:#111;}
 .mm-note{font-size:12px;color:var(--text-muted);padding:8px 14px;}
 @media(max-width:600px){.up-head .up-search{max-width:none;margin-left:0;}.up-meta{white-space:normal;}}
 /* จัดการหมวด & อุปกรณ์ + เพิ่มล่าสุด */
@@ -489,7 +499,7 @@ const ICONS = {
 const svg = (name,fill="none")=>`<svg viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||''}</svg>`;
 
 /* ============================================================ 3) STATE + HELPERS ============================================================ */
-const APP_VERSION = "1.4";  // เวอร์ชันเว็บ — เพิ่มเลขนี้ทุกครั้งที่อัปไฟล์ขึ้นจริง (เช่น 1.1 -> 1.2) เพื่อเช็กว่าเว็บที่เห็นเป็นเวอร์ชันล่าสุดหรือยัง
+const APP_VERSION = "1.5";  // เวอร์ชันเว็บ — เพิ่มเลขนี้ทุกครั้งที่อัปไฟล์ขึ้นจริง (เช่น 1.1 -> 1.2) เพื่อเช็กว่าเว็บที่เห็นเป็นเวอร์ชันล่าสุดหรือยัง
 const LIBRARY_URL = "https://forworkbyarm.github.io/LibraryByArm/";  // ลิงก์คลังเอกสาร
 let currentId = PRODUCTS[0].id;
 let inLibrary = false;
@@ -706,13 +716,13 @@ function renderContent(){
         <h3 class="section-title">${svg("play")} วิดีโอ</h3>
         ${p.videos.map((v,i)=>`
         <div class="video-wrap"${i>0?' style="margin-top:16px"':''}><iframe src="${embedUrl(v.videoId||v.video||"")}" title="วิดีโอสอน ${p.name} ${i+1}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="video-meta"><span class="pill">MODULE</span> ${v.title ? v.title : "หลักสูตร "+p.name+" ตอนที่ "+(i+1)}</div>`).join("")}
+        <div class="video-meta"><span class="pill">MODULE</span> <span class="vm-t">${v.title ? v.title : "หลักสูตร "+p.name+" ตอนที่ "+(i+1)}</span><button class="vfs-btn" onclick="videoFull(this)" title="ดูเต็มจอ">⛶ เต็มจอ</button></div>`).join("")}
       </div>`
     : hasVideo(p)
     ? `<div class="card">
         <h3 class="section-title">${svg("play")} วิดีโอ</h3>
         <div class="video-wrap"><iframe src="${videoEmbed(p)}" title="วิดีโอสอน ${p.name}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="video-meta"><span class="pill">MODULE</span> หลักสูตร ${p.name}</div>
+        <div class="video-meta"><span class="pill">MODULE</span> <span class="vm-t">หลักสูตร ${p.name}</span><button class="vfs-btn" onclick="videoFull(this)" title="ดูเต็มจอ">⛶ เต็มจอ</button></div>
       </div>`
     : `<div class="card">
         <h3 class="section-title">${svg("play")} วิดีโอ</h3>
@@ -1041,8 +1051,8 @@ function openMedia(id){
   m.innerHTML = `<div class="mm-box">
       <div class="mm-head"><b>${esc(it.title||it.fileName)}</b>
         <a class="btn btn-ghost" href="${driveView(id)}" target="_blank" rel="noopener" style="padding:6px 12px;font-size:13px">${svg("arrow")} เปิดใน Drive</a>
-        <button class="mm-x" onclick="closeMedia()" title="ปิด">×</button></div>
-      <iframe src="${drivePreview(id)}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        <button class="vfs-btn" onclick="videoFull(this)" title="ดูเต็มจอ">⛶ เต็มจอ</button><button class="mm-x" onclick="closeMedia()" title="ปิด">×</button></div>
+      <div class="mm-frame"><iframe src="${drivePreview(id)}" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
       ${it.kind==="video"?`<div class="mm-note">คลิปที่เพิ่งอัป Google Drive อาจใช้เวลาประมวลผลสักครู่ก่อนเล่นได้</div>`:""}
     </div>`;
   m.classList.add("show");
@@ -1331,6 +1341,34 @@ function recentAddsHtml(){
     <div class="ra-list">${rows.slice(0,8).map(r=>`<button class="ra-item" ${r.on?`onclick="${r.on}"`:"disabled"}>${r.html}<span class="ra-t">${fmtDate(r.t)}</span></button>`).join("")}</div>
   </div>`;
 }
+
+/* ----- ปุ่มดูวิดีโอเต็มจอ (มือถือ: Google Drive ไม่มีปุ่มเต็มจอในหน้าเว็บ) ----- */
+function videoFull(btn){
+  const mm = btn.closest(".mm-box"), meta = btn.closest(".video-meta");
+  const box = mm ? mm.querySelector(".mm-frame") : (meta ? meta.previousElementSibling : null);
+  if(!box) return;
+  const req = box.requestFullscreen || box.webkitRequestFullscreen;
+  const lockLandscape = ()=>{ try{ screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(()=>{}); }catch(e){} };
+  if(req){
+    try{
+      const r = req.call(box);
+      if(r && r.then){ r.then(lockLandscape).catch(()=>fakeFull(box)); } else lockLandscape();
+      return;
+    }catch(e){}
+  }
+  fakeFull(box);
+}
+function fakeFull(box){
+  box.classList.add("vfs-on"); document.body.classList.add("vfs-lock");
+  const x = document.createElement("button"); x.className="vfs-close"; x.innerHTML="×"; x.title="ออกจากเต็มจอ";
+  const h = document.createElement("div"); h.className="vfs-hint"; h.textContent="หมุนมือถือเป็นแนวนอนเพื่อดูเต็มจอ";
+  const done = ()=>{ box.classList.remove("vfs-on"); document.body.classList.remove("vfs-lock"); x.remove(); h.remove(); document.removeEventListener("keydown",esc1); };
+  const esc1 = e=>{ if(e.key==="Escape") done(); };
+  x.onclick = done; document.addEventListener("keydown",esc1);
+  document.body.appendChild(x); document.body.appendChild(h);
+  setTimeout(()=>h.remove(), 3500);
+}
+document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement){ try{ screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); }catch(e){} } });
 
 /* ============================================================ 9) ระบบล็อกอิน ============================================================ */
 const SITEM_DOMAIN = "@sitem.co.th";
