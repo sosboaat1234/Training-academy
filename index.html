@@ -425,6 +425,66 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .dropzone .dz-mouse{display:none;}
 }
 @media(pointer:fine){ .dropzone .dz-touch{display:none;} }
+/* ===== ย่อ/เปิดเมนู (จอคอม) ===== */
+@media(min-width:901px){
+  #hambBtn{display:inline-flex!important;align-items:center;justify-content:center;flex-shrink:0;width:38px;height:38px;border:1px solid var(--border-subtle);border-radius:10px;background:#fff;color:var(--text-body);padding:0;cursor:pointer;}
+  #hambBtn:hover{background:var(--blue-50);color:var(--blue-600);}
+  #hambBtn svg{width:20px;height:20px;}
+  .sidebar{transition:width var(--dur-base),padding var(--dur-base);}
+  .layout.mini .sidebar{width:68px;padding:20px 10px;overflow:hidden;}
+  .layout.mini .brand{padding:4px 5px 16px;}
+  .layout.mini .brand>div,.layout.mini .ni-text,.layout.mini .nav-label,.layout.mini #productNav,.layout.mini #noResult,.layout.mini .side-progress{display:none!important;}
+  .layout.mini .sidebar .nav-item{justify-content:center;gap:0;padding:12px 0;}
+}
+/* ===== หน้าแรกมินิมอล (คงหน้าตาเดิม) ===== */
+.home-min{gap:28px;}
+.home-min .dash-hero{box-shadow:none;padding:32px 36px;}
+.home-min .section-title{margin:0 0 14px;}
+.home-min .cat-card{box-shadow:none;transition:border-color .15s;}
+.home-min .cat-card:hover{border-color:var(--blue-400);transform:none;box-shadow:none;}
+.home-min .ci{background:var(--blue-50)!important;color:var(--blue-600);box-shadow:none;}
+.home-min .cat-bar{height:4px;}
+.home-min .cat-bar i{background:var(--color-primary);}
+
+/* ===== หน้าแรก v1.8.4 ===== */
+.home-lms{display:flex;flex-direction:column;gap:20px;}
+.hl-title{display:flex;align-items:center;gap:14px;font-size:26px;margin:0 0 4px;}
+.hl-title svg{width:26px;height:26px;flex:none;}
+.hl-box{background:#fff;border:1px solid #c9ced3;border-radius:8px;padding:24px;min-width:0;}
+.hl-box h3{font-size:18px;margin:0 0 20px;}
+.hl-box p{margin:0;color:#4a5560;}
+.hl-ver{font-size:12px;font-weight:400;color:#77818b;margin-left:6px;}
+.lc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
+.lc-track::-webkit-scrollbar{display:none;}
+.lc-page{flex:0 0 100%;display:grid;grid-template-columns:repeat(4,minmax(0,290px));justify-content:space-between;gap:20px;scroll-snap-align:start;padding:0 2px;}
+.lc{display:flex;flex-direction:column;text-align:left;background:#fff;border:1px solid #c9ced3;border-radius:8px;overflow:hidden;cursor:pointer;font:inherit;color:inherit;padding:0;}
+.lc:hover{border-color:var(--color-primary);}
+.lc-cover{display:block;aspect-ratio:3/2;}
+.lc-cover svg{display:block;width:100%;height:100%;}
+.lc-body{display:block;padding:16px 12px;flex:1;}
+.lc-body b{display:block;font-size:17px;line-height:1.45;}
+.lc-body small{display:block;margin-top:2px;font-size:14px;color:#66707a;}
+.lc-status{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 20px 20px;min-height:40px;background:#f3f4f5;border-radius:4px;font-size:15px;}
+.lc-status.todo{color:#66707a;}
+.lc-tick{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1a7a52;color:#fff;font-size:13px;font-weight:700;}
+.lc-dot{width:10px;height:10px;border-radius:50%;background:var(--color-primary);}
+.lc-dots{display:flex;justify-content:center;gap:12px;margin-top:8px;}
+.lc-dots button{width:32px;height:32px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0;}
+.lc-dots button::before{content:"";width:14px;height:14px;border-radius:50%;background:#dcdfe2;}
+.lc-dots button[aria-current="true"]::before{background:var(--blue-900);}
+.hl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+.hl-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.hl-nums b{display:block;font-size:28px;}
+.hl-nums span{font-size:14px;color:#66707a;}
+.hl-bar{height:8px;border-radius:4px;background:#eceef0;overflow:hidden;margin:16px 0 8px;}
+.hl-bar i{display:block;height:100%;background:#1a7a52;}
+.hl-next{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:16px;padding:14px 16px;background:#f3f4f5;border:1px solid transparent;border-radius:6px;cursor:pointer;font:inherit;color:inherit;text-align:left;}
+.hl-next:hover{border-color:var(--color-primary);}
+.hl-next small{display:block;color:#66707a;}
+.hl-next svg{width:20px;height:20px;flex:none;}
+@media (max-width:1100px){ .lc-page{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:720px){ .hl-row{grid-template-columns:minmax(0,1fr);} .hl-box{padding:16px;} .hl-title{font-size:21px;} }
+@media (max-width:520px){ .lc-page{grid-template-columns:minmax(0,1fr);} }
 </style>
 </head>
 
@@ -568,7 +628,7 @@ const ICONS = {
 const svg = (name,fill="none")=>`<svg viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||''}</svg>`;
 
 /* ============================================================ 3) STATE + HELPERS ============================================================ */
-const APP_VERSION = "1.8";  // เวอร์ชันเว็บ — เพิ่มเลขนี้ทุกครั้งที่อัปไฟล์ขึ้นจริง (เช่น 1.1 -> 1.2) เพื่อเช็กว่าเว็บที่เห็นเป็นเวอร์ชันล่าสุดหรือยัง
+const APP_VERSION = "1.8.4";  // เวอร์ชันเว็บ — เพิ่มเลขนี้ทุกครั้งที่อัปไฟล์ขึ้นจริง (เช่น 1.1 -> 1.2) เพื่อเช็กว่าเว็บที่เห็นเป็นเวอร์ชันล่าสุดหรือยัง
 const LIBRARY_URL = "https://forworkbyarm.github.io/LibraryByArm/";  // ลิงก์คลังเอกสาร
 let currentId = PRODUCTS[0].id;
 let inLibrary = false;
@@ -721,58 +781,84 @@ function showLibrary(){
 document.getElementById("libBtn").onclick = showLibrary;
 document.getElementById("homeBtn").onclick = showHome;
 function closeMenu(){ const sb=document.querySelector(".sidebar"); if(sb) sb.classList.remove("open"); const sc=document.getElementById("scrim"); if(sc) sc.classList.remove("show"); }
+function catArt(cat,shade){
+  const bg=["#073f6b","#0a558c","#0a66a6"][(shade||0)%3];
+  const W='fill="#fff"', L='fill="#cae8f6"', C='fill="#4bc3d9"', M='fill="#2598d4"', D='fill="#04314f"';
+  const box=(x,y,w,h,f,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r===undefined?4:r}" ${f}/>`;
+  const dot=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" ${f}/>`;
+  const path=(d,f)=>`<path d="${d}" ${f}/>`;
+  const line=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w||4}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const some=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join("");
+  const A={
+    "ONBOARDING": box(96,44,74,106,W)+box(174,78,52,72,L)+some(4,r=>some(3,c=>box(108+c*19,58+r*21,12,12,M,2)))+some(3,r=>box(186,90+r*20,28,9,M,2)),
+    "POWER": box(70,70,170,74,W,8)+box(84,84,70,46,L)+some(5,i=>box(90+i*12,90,6,34,M,3))+box(168,84,58,28,D)+dot(180,98,5,C)+dot(196,98,5,C)+box(206,46,14,28,L)+line("M213 40q10-12 24-6","#80d8ea")+box(82,144,20,8,D)+box(208,144,20,8,D)+path("M200 116l-14 20h10l-4 16 18-24h-11l6-12z",C),
+    "UPS": some(3,i=>box(78+i*56,40,50,112,i===1?L:W,6)+box(88+i*56,52,30,14,D,3)+dot(96+i*56,59,3,C)+some(4,k=>box(86+i*56,80+k*15,34,7,M,3))),
+    "COOLING": box(92,34,96,118,W,8)+some(5,i=>box(104,48+i*9,72,4,M,2))+dot(140,120,24,L)+line("M140 100v40M120 120h40M126 106l28 28M154 106l-28 28","#0e7cc0",5)+some(3,i=>line(`M200 ${62+i*30}q14-12 28 0t28 0`,"#80d8ea",5)),
+    "MONITORING": box(64,40,150,96,W,8)+box(74,50,130,76,D)+line("M82 110l22-20 18 10 26-32 22 16 24-26","#4bc3d9")+box(126,136,26,12,L)+box(108,148,62,6,W)+box(204,82,52,72,L,8)+some(3,i=>box(212,92+i*18,36,10,M,3)),
+    "FIRE & DETECTION": box(60,34,200,12,W)+box(150,46,20,22,L)+path("M140 68h40l-8 12h-24z",W)+some(5,i=>some(4,k=>dot(104+i*28+(k%2)*10,96+k*18,4-k*.5,C)))+path("M236 150c-22-8-14-32 0-46 2 14 22 20 16 36-3 8-9 11-16 10z",'fill="#80d8ea"'),
+    "BOON EDAM": box(76,66,34,86,W,8)+box(210,66,34,86,W,8)+dot(93,82,6,C)+dot(227,82,6,C)+path("M110 92l42 8v34l-42-6z",'fill="#80d8ea" opacity=".75"')+path("M210 92l-42 8v34l42-6z",'fill="#80d8ea" opacity=".75"')+dot(160,56,12,L)+line("M148 92q12-30 24 0","#cae8f6",12),
+    "SECURITY": box(70,50,12,70,L)+box(82,70,36,10,L)+path("M108 54l96 24-12 44-96-24z",W)+dot(194,100,18,D)+dot(194,100,8,C)+line("M222 92q18 10 8 34M240 84q30 18 14 58","#80d8ea",5),
+    "_": some(3,i=>box(82,48+i*36,156,28,W,6)+dot(100,62+i*36,5,C)+dot(116,62+i*36,5,M)+box(150,58+i*36,72,8,L))
+  };
+  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="${bg}"/><circle cx="272" cy="24" r="90" fill="#fff" opacity=".06"/><circle cx="30" cy="180" r="80" fill="#28aecb" opacity=".22"/><ellipse cx="160" cy="156" rx="120" ry="7" fill="#04314f" opacity=".45"/>${A[cat]||A._}</svg>`;
+}
+function lessonCard(p){
+  const s=passed[p.id]?"done":loadRecent().includes(p.id)?"doing":"todo";
+  const st=s==="done"?`<span class="lc-tick">✓</span>เรียนจบแล้ว`:s==="doing"?`<span class="lc-dot"></span>กำลังเรียน`:"ยังไม่เริ่ม";
+  const same=PRODUCTS.filter(x=>x.eyebrow===p.eyebrow);
+  return `<button class="lc" onclick="selectProduct('${p.id}')">
+    <span class="lc-cover">${catArt(p.eyebrow,same.indexOf(p))}</span>
+    <span class="lc-body"><b>${esc(p.name)}</b><small>${esc(catLabelOf(p.eyebrow))}</small></span>
+    <span class="lc-status ${s}">${st}</span></button>`;
+}
+function homeSlide(i){
+  const t=document.getElementById("lcTrack"); if(t) t.scrollTo({left:i*t.clientWidth,behavior:"smooth"});
+}
+function homeDots(){
+  const t=document.getElementById("lcTrack"); if(!t) return;
+  const i=Math.round(t.scrollLeft/(t.clientWidth||1));
+  document.querySelectorAll(".lc-dots button").forEach((d,k)=>d.setAttribute("aria-current",k===i));
+}
 function showHome(){
   inHome=true; inLibrary=false; inUploads=false; inManage=false; inLinks=false; closeMenu();
   renderNav(document.getElementById("searchInput").value);
   const total=PRODUCTS.length, done=PRODUCTS.filter(p=>passed[p.id]).length;
-  const pct=total?Math.round(done/total*100):0;
-  const firstTodo=PRODUCTS.find(p=>!passed[p.id])||PRODUCTS[0];
+  const recent=loadRecent().map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean);
+  const doing=recent.filter(p=>!passed[p.id]).length;
+  const rest=PRODUCTS.filter(p=>!passed[p.id]&&!recent.includes(p));
+  const items=recent.concat(rest).slice(0,8);
+  const pages=[items.slice(0,4),items.slice(4,8)].filter(x=>x.length);
+  const next=rest[0]||PRODUCTS.find(p=>!passed[p.id]);
   const name=currentUser?((currentUser.name||"").split(" ")[0]||currentUser.name):"";
-  const cats=CAT_ORDER.filter(c=>c[0]!=="ONBOARDING").map(([c,label])=>{
-    const its=PRODUCTS.filter(p=>p.eyebrow===c);
-    const d=its.filter(p=>passed[p.id]).length;
-    return {label,icon:its[0]?its[0].icon:"box",color:its[0]?its[0].color:"var(--blue-500)",total:its.length,done:d,cp:its.length?Math.round(d/its.length*100):0,first:its[0]?its[0].id:""};
-  });
+  const pct=total?Math.round(done/total*100):0;
+  const now=new Date(), two=x=>String(x).padStart(2,"0");
+  const stamp=`${two(now.getDate())}/${two(now.getMonth()+1)}/${now.getFullYear()}, ${two(now.getHours())}:${two(now.getMinutes())}`;
   document.getElementById("contentArea").innerHTML = `
-    <div class="stack fade-in">
-      <div class="dash-hero">
-        <div class="hi">
-          <div class="eyebrow">SITEM ACADEMY <span style="opacity:.65;font-weight:400;">· v${APP_VERSION}</span></div>
-          <h2>สวัสดี, ${esc(name)} 👋</h2>
-          <p>คุณเรียนจบแล้ว ${done} จาก ${total} หลักสูตร — มาเรียนต่อกันเลย</p>
-          <button class="btn" onclick="selectProduct('${firstTodo.id}')">${svg("arrow")} เรียนต่อ: ${firstTodo.name}</button>
-        </div>
-        <svg class="ring2" viewBox="0 0 36 36">
-          <path d="M18 2.1a15.9 15.9 0 110 31.8 15.9 15.9 0 010-31.8" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3"/>
-          <path d="M18 2.1a15.9 15.9 0 110 31.8 15.9 15.9 0 010-31.8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="${pct},100"/>
-          <text x="18" y="22" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="var(--font-mono)">${pct}%</text>
-        </svg>
-      </div>
-      <div class="stat-grid">
-        <div class="stat"><div class="si" style="background:var(--green-500)">${svg("check")}</div><div><b>${done}</b><span>บทที่เรียนจบ</span></div></div>
-        <div class="stat"><div class="si" style="background:var(--amber-500)">${svg("play")}</div><div><b>${total-done}</b><span>ยังไม่เรียน</span></div></div>
-        <div class="stat"><div class="si" style="background:var(--cyan-500)">${svg("chart")}</div><div><b>${cats.length}</b><span>หมวดผลิตภัณฑ์</span></div></div>
-        <div class="stat"><div class="si" style="background:var(--blue-500)">${svg("box")}</div><div><b>${total}</b><span>ผลิตภัณฑ์ทั้งหมด</span></div></div>
-      </div>
-      <div class="card">
-        <h3 class="section-title">${svg("check")} ขั้นตอนการเรียน</h3>
-        <div class="learn-steps">
-          <div class="lstep"><b>1</b><span>เลือกบทเรียนจากเมนูซ้าย</span></div>
-          <div class="lstep"><b>2</b><span>ดูวิดีโอ และเปิดเอกสารประกอบ</span></div>
-          <div class="lstep"><b>3</b><span>ทำแบบทดสอบท้ายบท (ถ้ามี)</span></div>
-          <div class="lstep"><b>4</b><span>กด “ทำเครื่องหมายว่าเรียนจบ”</span></div>
-        </div>
+    <div class="home-lms fade-in">
+      <h2 class="hl-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20l5-12 7 7z"/><path d="M14 4v3M20 10h-3M19 5l-2 2"/></svg>ยินดีต้อนรับ, ${esc(name)}!</h2>
+      <section class="hl-box">
+        <h3>${recent.length?"บทเรียนที่เปิดล่าสุด":"บทเรียนแนะนำ"}</h3>
+        <div class="lc-track" id="lcTrack" onscroll="homeDots()">${pages.map(pg=>`<div class="lc-page">${pg.map(lessonCard).join("")}</div>`).join("")}</div>
+        ${pages.length>1?`<div class="lc-dots">${pages.map((_,i)=>`<button aria-label="หน้า ${i+1}" aria-current="${i===0}" onclick="homeSlide(${i})"></button>`).join("")}</div>`:""}
+      </section>
+      <div class="hl-row">
+        <section class="hl-box">
+          <h3>ภาพรวม <span class="hl-ver">v${APP_VERSION}</span></h3>
+          <div class="hl-nums">
+            <div><b>${done}</b><span>เรียนจบแล้ว</span></div>
+            <div><b>${doing}</b><span>กำลังเรียน</span></div>
+            <div><b>${total-done}</b><span>ยังไม่จบ</span></div>
+          </div>
+          <div class="hl-bar"><i style="width:${pct}%"></i></div>
+          <p>จบแล้ว ${pct}% จากทั้งหมด ${total} บทเรียน</p>
+        </section>
+        <section class="hl-box">
+          <h3>วันนี้</h3>
+          <p>${stamp}</p>
+          ${next?`<button class="hl-next" onclick="selectProduct('${next.id}')"><span><small>บทเรียนถัดไป</small><b>${esc(next.name)}</b></span>${svg("arrow")}</button>`:`<p>เรียนครบทุกบทแล้ว</p>`}
+        </section>
       </div>
       ${recentAddsHtml()}
-      <div>
-        <h3 class="section-title" style="margin-bottom:14px">หมวดผลิตภัณฑ์</h3>
-        <div class="cat-grid">
-          ${cats.map(c=>`<button class="cat-card" ${c.first?`onclick="selectProduct('${c.first}')"`:"disabled"}>
-            <div class="ch"><div class="ci" style="background:${c.color}">${svg(c.icon)}</div><div><b>${c.label}</b><div class="cmeta">เรียนจบ ${c.done}/${c.total} บท</div></div></div>
-            <div class="cat-bar"><i style="width:${c.cp}%"></i></div>
-          </button>`).join("")}
-        </div>
-      </div>
     </div>`;
 }
 
@@ -1617,7 +1703,21 @@ document.getElementById("loginForm").addEventListener("submit",e=>{
 });
 document.getElementById("logoutBtn").addEventListener("click", logout);
 if(GOOGLE_ONLY){ document.getElementById("loginForm").style.display="none"; document.getElementById("loginOr").style.display="none"; }
-document.getElementById("hambBtn").addEventListener("click",()=>{const sb=document.querySelector(".sidebar");const open=!sb.classList.contains("open");sb.classList.toggle("open",open);document.getElementById("scrim").classList.toggle("show",open);});
+/* ปุ่ม ☰: จอคอม = ย่อ/เปิดเมนู (จำค่าไว้) / มือถือ = เมนูลิ้นชักแบบเดิม */
+function setMini(on){
+  document.getElementById("appLayout").classList.toggle("mini",on);
+  const b=document.getElementById("hambBtn"), t=on?"เปิดเมนู":"ย่อเมนู";
+  b.title=t; b.setAttribute("aria-label",t); b.setAttribute("aria-expanded",String(!on));
+  document.querySelectorAll(".sidebar .nav-item[id]").forEach(x=>x.title=on?x.textContent.trim():"");
+}
+setMini(localStorage.getItem("sitem_menu_mini")==="1");
+document.getElementById("hambBtn").addEventListener("click",()=>{
+  if(window.matchMedia("(min-width:901px)").matches){
+    const on=!document.getElementById("appLayout").classList.contains("mini");
+    localStorage.setItem("sitem_menu_mini",on?"1":"0"); setMini(on); return;
+  }
+  const sb=document.querySelector(".sidebar");const open=!sb.classList.contains("open");sb.classList.toggle("open",open);document.getElementById("scrim").classList.toggle("show",open);
+});
 document.getElementById("scrim").addEventListener("click",closeMenu);
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeMenu(); });
 
@@ -1648,6 +1748,8 @@ if(window.google && google.accounts) initGoogle();
 
 /* ============================================================ 10) EVENTS + INIT ============================================================ */
 document.getElementById("searchInput").addEventListener("input",e=>renderNav(e.target.value));
+/* เมนูย่ออยู่แล้วพิมพ์ค้นหา ให้กางเมนูเพื่อเห็นผลลัพธ์ */
+document.getElementById("searchInput").addEventListener("input",e=>{ if(e.target.value) setMini(false); });
 /* render เฉพาะหลังล็อกอินสำเร็จ (showApp เรียก renderOverall + showHome เอง) */
 const _saved = localStorage.getItem("sitem_user");
 if(_saved){ try{ const u=JSON.parse(_saved); if(u && u.email) showApp(u); }catch(e){ localStorage.removeItem("sitem_user"); } }
